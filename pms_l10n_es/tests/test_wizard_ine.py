@@ -1068,21 +1068,7 @@ class TestWizardINE(TestPms):
         """
         # ARRANGE
         self.ideal_scenario()
-        self.company1.vat = "ES12345678Z"
-        self.pms_property1.write(
-            {
-                "ine_tourism_number": "H-00-0000001",
-                "ine_category_id": self.env.ref("pms_l10n_es.turism_category_1").id,
-                "street": "Test street 1",
-                "zip": "08001",
-                "city": "Test city",
-                "state_id": self.env["res.country.state"]
-                .search([("name", "=", "Madrid")])
-                .id,
-                "phone": "+34 600 000 000",
-                "website": "https://example.com",
-            }
-        )
+        self._configure_ine_property()
         sale_channel_online = self.env["pms.sale.channel"].create(
             {
                 "name": "Web",
@@ -1114,9 +1100,9 @@ class TestWizardINE(TestPms):
             "PCTN_HABITACIONES_OCUPADAS_PARTICULARES": "33.33",
             "ADR_PARTICULARES": "24.33",
             "PCTN_HABITACIONES_OCUPADAS_EMPRESAS": "16.67",
-            "ADR_EMPRESAS": "21.5",
+            "ADR_EMPRESAS": "21.50",
             "PCTN_HABITACIONES_OCUPADAS_INTERNET": "8.33",
-            "ADR_INTERNET": "21.0",
+            "ADR_INTERNET": "21.00",
             "PCTN_HABITACIONES_OCUPADAS_OTROS": "41.67",
             "ADR_OTROS": "23.83",
         }
