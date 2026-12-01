@@ -2,6 +2,7 @@ import base64
 import datetime
 import xml.etree.ElementTree as ET
 from decimal import Decimal
+from unittest.mock import patch
 
 from freezegun import freeze_time
 from lxml import etree
@@ -10,6 +11,7 @@ from odoo.exceptions import ValidationError
 from odoo.modules.module import get_module_resource
 
 from ..wizards.ine_content_checks import check_survey_content
+from ..wizards.wizard_ine import INE_APARTMENT_TYPES
 from .common import TestPms
 
 
@@ -1287,6 +1289,54 @@ class TestWizardINE(TestPms):
         self.assertEqual(
             sum(capacity[apartment_type]["seats"] for apartment_type in capacity),
             sum(rooms.mapped("capacity")),
+        )
+
+    def test_apartments_rates_split_weekend_nights(self):
+        """Friday and Saturday nights go to the weekend rate, the rest to the
+        normal one, and both shares add up to exactly 100."""
+        # ARRANGE
+        empty = dict.fromkeys(INE_APARTMENT_TYPES, 0)
+
+        def day(units):
+            return {"occupied": dict(empty, apt_2_4=units), "extra_beds": 0}
+
+        occupancy = {
+            datetime.date(2021, 2, 3): day(1),  # Wednesday
+            datetime.date(2021, 2, 4): day(1),  # Thursday
+            datetime.date(2021, 2, 5): day(2),  # Friday
+            datetime.date(2021, 2, 6): day(1),  # Saturday
+            datetime.date(2021, 2, 7): day(1),  # Sunday
+            datetime.date(2021, 2, 8): day(0),  # Monday, empty
+        }
+        wizard = self.env["pms.ine.wizard"].new(
+            {
+                "pms_property_id": self.pms_property1.id,
+                "start_date": datetime.date(2021, 2, 1),
+                "end_date": datetime.date(2021, 2, 28),
+            }
+        )
+        property_model = type(self.env["pms.property"])
+
+        # ACT
+        with patch.object(property_model, "_get_adr", return_value=60.0):
+            rates = wizard._ine_apartments_rates(
+                self.pms_property1, occupancy, [], "apt_2_4"
+            )
+            other = wizard._ine_apartments_rates(
+                self.pms_property1, occupancy, [], "studio"
+            )
+
+        # ASSERT
+        self.assertEqual(rates["weekend"]["percent"], 50.0)
+        self.assertEqual(rates["normal"]["percent"], 50.0)
+        self.assertEqual(rates["weekend"]["adr"], 60.0)
+        self.assertEqual(rates["normal"]["adr"], 60.0)
+        self.assertEqual(
+            other,
+            {
+                "normal": {"adr": 0.0, "percent": 0.0},
+                "weekend": {"adr": 0.0, "percent": 0.0},
+            },
         )
 
     def test_apartments_missing_informant_raises(self):

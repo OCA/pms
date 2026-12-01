@@ -1031,7 +1031,7 @@ class WizardIne(models.TransientModel):
             # ... more dates
         }
         Occupancy criteria mirror ine_rooms: reservation lines occupying
-        availability of normal reservations in confirmed/onboard/done state,
+        availability of normal reservations in a lodged state,
         on INE rooms, with at least one valid check-in partner.
         """
         occupancy = {}
@@ -1073,13 +1073,66 @@ class WizardIne(models.TransientModel):
                 }
         return occupancy
 
+    @api.model
+    def _ine_apartments_rates(self, pms_property, occupancy, room_ids, apartment_type):
+        """Normal and weekend rate of an apartment typology.
+
+        The INE asks for the share of the occupied apartment-nights sold at
+        each rate. Weekend nights are those of Friday and Saturday; the rest
+        go to the normal rate. Each rate carries the ADR of its own nights,
+        and the weekend share is rounded first so that both add up to
+        exactly 100.
+        """
+        nights = {"normal": [], "weekend": []}
+        for p_date, day in occupancy.items():
+            if day["occupied"][apartment_type]:
+                key = "weekend" if p_date.weekday() in (4, 5) else "normal"
+                nights[key] += [p_date] * day["occupied"][apartment_type]
+        total = len(nights["normal"]) + len(nights["weekend"])
+        weekend_percent = (
+            round(100.0 * len(nights["weekend"]) / total, 2) if total else 0.0
+        )
+        percents = {
+            "weekend": weekend_percent,
+            "normal": round(100.0 - weekend_percent, 2) if total else 0.0,
+        }
+        rates = {}
+        for key in ("normal", "weekend"):
+            adr = 0.0
+            if nights[key]:
+                adr = round(
+                    pms_property._get_adr(
+                        self.start_date,
+                        self.end_date,
+                        [
+                            ("room_id.in_ine", "=", True),
+                            ("room_id", "in", room_ids),
+                            ("date", "in", sorted(set(nights[key]))),
+                        ],
+                    ),
+                    2,
+                )
+                if adr <= 0:
+                    raise ValidationError(
+                        _(
+                            "The average daily rate of the occupied "
+                            "apartment typology '%s' is zero. The INE "
+                            "requires a price greater than zero for "
+                            "occupied typologies.",
+                            INE_APARTMENT_PRICE_TAGS[apartment_type],
+                        )
+                    )
+            rates[key] = {"adr": adr, "percent": percents[key]}
+        return rates
+
     def _ine_build_xml_apartments(self):
         """Build the Tourist Apartments Occupancy Survey (EOAP) XML.
 
-        Prices simplification: the whole occupancy of each typology is
-        reported under the normal rate (TARIFA_NORMAL = typology ADR,
-        PCTN_TARIFA_NORMAL = 100), which satisfies the INE content
-        validations (percentage sum must be 100 for occupied typologies).
+        Prices: the occupancy of each typology is split between the
+        weekend rate (the nights of Friday and Saturday) and the normal
+        rate (the other nights), each one with the ADR of its own nights,
+        and the two percentages add up to exactly 100 for an occupied
+        typology. Tour operator and other rates are not told apart.
         """
         pms_property = self.pms_property_id
 
@@ -1166,40 +1219,23 @@ class WizardIne(models.TransientModel):
             block_tag = ET.SubElement(
                 prices_tag, INE_APARTMENT_PRICE_TAGS[apartment_type]
             )
-            occupied_any = any(
-                day["occupied"][apartment_type] for day in occupancy.values()
+            rates = self._ine_apartments_rates(
+                pms_property,
+                occupancy,
+                capacity[apartment_type]["room_ids"],
+                apartment_type,
             )
-            adr = 0.0
-            if occupied_any:
-                adr = round(
-                    pms_property._get_adr(
-                        self.start_date,
-                        self.end_date,
-                        [
-                            ("room_id.in_ine", "=", True),
-                            ("room_id", "in", capacity[apartment_type]["room_ids"]),
-                        ],
-                    ),
-                    2,
+            for tarifa_tag, pctn_tag, key in [
+                ("TARIFA_NORMAL", "PCTN_TARIFA_NORMAL", "normal"),
+                ("TARIFA_FIN_DE_SEMANA", "PCTN_TARIFA_FIN_DE_SEMANA", "weekend"),
+            ]:
+                ET.SubElement(block_tag, tarifa_tag).text = self._ine_format_decimal(
+                    rates[key]["adr"]
                 )
-                if adr <= 0:
-                    raise ValidationError(
-                        _(
-                            "The average daily rate of the occupied "
-                            "apartment typology '%s' is zero. The INE "
-                            "requires a price greater than zero for "
-                            "occupied typologies.",
-                            INE_APARTMENT_PRICE_TAGS[apartment_type],
-                        )
-                    )
-            ET.SubElement(block_tag, "TARIFA_NORMAL").text = self._ine_format_decimal(
-                adr
-            )
-            ET.SubElement(
-                block_tag, "PCTN_TARIFA_NORMAL"
-            ).text = self._ine_format_decimal(100 if occupied_any else 0)
+                ET.SubElement(block_tag, pctn_tag).text = self._ine_format_decimal(
+                    rates[key]["percent"]
+                )
             for tarifa_tag, pctn_tag in [
-                ("TARIFA_FIN_DE_SEMANA", "PCTN_TARIFA_FIN_DE_SEMANA"),
                 ("TARIFA_TOUROPERADOR", "PCTN_TARIFA_TOUROPERADOR"),
                 ("TARIFA_OTRAS", "PCTN_TARIFA_OTRAS"),
             ]:
