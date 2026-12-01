@@ -586,6 +586,25 @@ class TestWizardINE(TestPms):
         # ASSERT
         self.assertDictEqual(rooms, expected_result)
 
+    def test_room_type_num_by_date_departure_delayed(self):
+        """A reservation whose check-out is not marked yet keeps its room.
+
+        Its guests are still counted as lodged, so the room has to be
+        reported too, or the rooms and guests of that night do not match.
+        """
+        # ARRANGE
+        self.ideal_scenario()
+        start_date = datetime.date(2021, 2, 1)
+        self.reservation_1.state = "departure_delayed"
+
+        # ACT
+        rooms = self.env["pms.ine.wizard"].ine_rooms(
+            start_date, start_date, self.pms_property1
+        )
+
+        # ASSERT
+        self.assertEqual(rooms[start_date]["double_rooms_double_use"], 1)
+
     def test_arrivals_departures_pernoctations_by_date(self):
         """
         +====================+==============+==============+=============+=============+

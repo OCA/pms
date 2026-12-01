@@ -51,6 +51,14 @@ INE_XML_NAMESPACE_PARAMS = {
     "apartments": ("pms_l10n_es.ine_xml_namespace_apartments", ""),
 }
 
+# Reservations whose guests count as lodged on their nights. A reservation
+# stays in departure_delayed from the night of its departure day until the
+# property marks the check-out: its guests are still counted, so leaving
+# their rooms out breaks the rooms-versus-guests rules of the INE (XML_9,
+# XML_12) on the last nights of the month, which are exactly the ones still
+# pending when the file is built on the first day of the next month.
+INE_LODGED_RESERVATION_STATES = ["confirmed", "onboard", "departure_delayed", "done"]
+
 # Both survey schemas limit TELEFONO_1 to 13 characters.
 INE_PHONE_MAX_LENGTH = 13
 
@@ -162,7 +170,7 @@ class WizardIne(models.TransientModel):
                 ("occupies_availability", "=", True),
                 ("room_id.in_ine", "=", True),
                 ("reservation_id.reservation_type", "=", "normal"),
-                ("reservation_id.state", "in", ["confirmed", "onboard", "done"]),
+                ("reservation_id.state", "in", INE_LODGED_RESERVATION_STATES),
             ]
         )
         for reservation in reservation_lines.mapped("reservation_id"):
@@ -190,7 +198,7 @@ class WizardIne(models.TransientModel):
                 ("pms_property_id", "=", pms_property_id.id),
                 ("product_id.is_extra_bed", "=", True),
                 ("reservation_id.reservation_type", "=", "normal"),
-                ("reservation_id.state", "in", ["confirmed", "onboard", "done"]),
+                ("reservation_id.state", "in", INE_LODGED_RESERVATION_STATES),
                 ("date", "=", date),
             ]
         )
@@ -237,11 +245,7 @@ class WizardIne(models.TransientModel):
                         ("room_id.in_ine", "=", True),
                         ("date", "=", p_date),
                         ("room_id.capacity", "=", 2),
-                        (
-                            "reservation_id.state",
-                            "in",
-                            ["confirmed", "onboard", "done"],
-                        ),
+                        ("reservation_id.state", "in", INE_LODGED_RESERVATION_STATES),
                     ]
                 )
                 .filtered(
@@ -267,11 +271,7 @@ class WizardIne(models.TransientModel):
                         ("room_id.in_ine", "=", True),
                         ("date", "=", p_date),
                         ("room_id.capacity", "=", 2),
-                        (
-                            "reservation_id.state",
-                            "in",
-                            ["confirmed", "onboard", "done"],
-                        ),
+                        ("reservation_id.state", "in", INE_LODGED_RESERVATION_STATES),
                     ]
                 )
                 .filtered(
@@ -298,11 +298,7 @@ class WizardIne(models.TransientModel):
                         ("reservation_id.reservation_type", "=", "normal"),
                         ("room_id.in_ine", "=", True),
                         ("pms_property_id", "=", pms_property_id.id),
-                        (
-                            "reservation_id.state",
-                            "in",
-                            ["confirmed", "onboard", "done"],
-                        ),
+                        ("reservation_id.state", "in", INE_LODGED_RESERVATION_STATES),
                     ]
                 )
                 .filtered(
@@ -1052,11 +1048,7 @@ class WizardIne(models.TransientModel):
                         ("reservation_id.reservation_type", "=", "normal"),
                         ("room_id.in_ine", "=", True),
                         ("date", "=", p_date),
-                        (
-                            "reservation_id.state",
-                            "in",
-                            ["confirmed", "onboard", "done"],
-                        ),
+                        ("reservation_id.state", "in", INE_LODGED_RESERVATION_STATES),
                     ]
                 )
                 .filtered(
