@@ -51,13 +51,6 @@ class PmsRoomType(models.Model):
         index=True,
         check_pms_properties=True,
     )
-    board_service_room_type_ids = fields.One2many(
-        string="Board Services",
-        help="Board Service included in room type",
-        comodel_name="pms.board.service.room.type",
-        inverse_name="pms_room_type_id",
-        check_pms_properties=True,
-    )
     room_amenity_ids = fields.Many2many(
         string="Room Type Amenities",
         help="List of amenities included in room type",
@@ -76,6 +69,22 @@ class PmsRoomType(models.Model):
         help="The number of rooms in a room type",
         compute="_compute_total_rooms_count",
         store=True,
+    )
+    max_occupancy = fields.Integer(
+        string="Max. Occupancy",
+        help="Occupancy the room type guarantees: the smallest capacity among "
+        "its rooms, as any of them can be the one assigned. Zero when the "
+        "room type has no rooms yet",
+        compute="_compute_max_occupancy",
+        store=True,
+    )
+    default_occupancy = fields.Integer(
+        help="Occupancy the price of this room type is given for. Prices for "
+        "a different number of adults are derived from it. Zero to price the "
+        "room type regardless of its occupancy",
+        compute="_compute_default_occupancy",
+        store=True,
+        readonly=False,
     )
     default_max_avail = fields.Integer(
         string="Default Max. Availability",
@@ -159,16 +168,83 @@ class PmsRoomType(models.Model):
                     checkout=self._context.get("checkout"),
                     room_type_id=room_type.id,
                     pricelist_id=self._context.get("pricelist_id") or False,
+                    sale_channel_id=self._context.get("sale_channel_id") or False,
+                    agency_id=self._context.get("agency_id") or False,
                 )
                 avail = pms_property.availability
                 name += " (%s)" % avail
             result.append((room_type.id, name))
         return result
 
+    def action_open_inventory_rules(self):
+        """Open the inventory rules of this room type.
+
+        Reached through an action and not a One2many, for the same reason as
+        in ``pms.property``: a room type can hold a lot of rules and they
+        would all load on every open of the form.
+        """
+        self.ensure_one()
+        action = self.env["ir.actions.act_window"]._for_xml_id(
+            "pms.pms_inventory_rule_action"
+        )
+        action["domain"] = [("room_type_id", "=", self.id)]
+        action["context"] = dict(
+            self.env.context,
+            search_default_future=1,
+            default_room_type_id=self.id,
+        )
+        return action
+
     @api.depends("room_ids", "room_ids.active")
     def _compute_total_rooms_count(self):
         for record in self:
             record.total_rooms_count = len(record.room_ids)
+
+    @api.depends("room_ids", "room_ids.active", "room_ids.capacity")
+    def _compute_max_occupancy(self):
+        """The smallest capacity among the rooms of the type.
+
+        The smallest and not the largest one: any room of the type can be the
+        one assigned, so a larger capacity is not guaranteed and selling it
+        would end up in an overbooking.
+        """
+        for record in self:
+            capacities = record.room_ids.mapped("capacity")
+            record.max_occupancy = min(capacities) if capacities else 0
+
+    @api.depends("max_occupancy")
+    def _compute_default_occupancy(self):
+        """Keep the occupancy the price is given for within reach of the rooms.
+
+        It defaults to the maximum occupancy and follows it down when a smaller
+        room joins the type, as otherwise adding that room would be refused. A
+        room type priced for fewer guests than it holds keeps its own value.
+        """
+        for record in self:
+            default_occupancy = record.default_occupancy or record.max_occupancy
+            if record.max_occupancy:
+                default_occupancy = min(default_occupancy, record.max_occupancy)
+            record.default_occupancy = default_occupancy
+
+    @api.constrains("default_occupancy")
+    def _check_default_occupancy(self):
+        """A room type cannot be priced for more guests than it guarantees.
+
+        Only on the value itself, never on max_occupancy: a smaller room
+        joining the type brings the default down (see
+        _compute_default_occupancy) and adding that room must not be refused.
+        Room types with no rooms are left alone, as they come before them.
+        """
+        for record in self:
+            if record.max_occupancy and record.default_occupancy > record.max_occupancy:
+                raise ValidationError(
+                    _(
+                        "The default occupancy of %(room_type)s can't be "
+                        "higher than the occupancy it guarantees (%(max)s)",
+                        room_type=record.display_name,
+                        max=record.max_occupancy,
+                    )
+                )
 
     @api.model
     def get_room_types_by_property(self, pms_property_id, default_code=None):
@@ -312,25 +388,37 @@ class PmsRoomType(models.Model):
         ).mapped("capacity")
         return min(capacities) if any(capacities) else 0
 
-    @api.model
-    def get_default_board_service(self, pms_property_id, room_type_id, pricelist_id):
-        board_services_candidates = self.env["pms.board.service.room.type"].search(
+    def _get_occupancy_rule(self, pricelist):
+        """The occupancy modifiers this pricelist holds for the room type."""
+        self.ensure_one()
+        if not pricelist:
+            return self.env["pms.pricelist.occupancy"]
+        return self.env["pms.pricelist.occupancy"].search(
             [
-                ("pms_room_type_id", "=", room_type_id),
-                ("by_default", "=", True),
-                ("pms_property_id", "=", pms_property_id),
-            ]
+                ("pricelist_id", "=", pricelist.id),
+                ("room_type_id", "=", self.id),
+            ],
+            limit=1,
         )
-        board_service_default = (
-            board_services_candidates.filtered(
-                lambda service: pricelist_id in service.pricelist_ids.ids
-            )
-            or board_services_candidates.filtered(
-                lambda service: not service.pricelist_ids
-            )
-            or False
-        )
-        return board_service_default
+
+    def _get_occupancy_price(self, price, occupancy, pricelist):
+        """Derive the price of the room type for a given number of adults.
+
+        The price of a pricelist is the one for the default occupancy of the
+        room type, and the configured modifiers derive the rest from it. Room
+        types with no default occupancy, or pricelists with no modifiers for
+        them, are priced the same no matter how many guests stay.
+        """
+        self.ensure_one()
+        if not occupancy or not self.default_occupancy:
+            return price
+        difference = occupancy - self.default_occupancy
+        if not difference:
+            return price
+        occupancy_rule = self._get_occupancy_rule(pricelist)
+        if not occupancy_rule:
+            return price
+        return max(occupancy_rule._apply(price, difference), 0)
 
     def _get_price_derivation(self, pricelist):
         """The room types of self whose price is derived in the pricelist.

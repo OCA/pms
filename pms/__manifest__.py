@@ -4,7 +4,7 @@
 {
     "name": "PMS (Property Management System)",
     "summary": "A property management system",
-    "version": "16.0.4.29.2",
+    "version": "16.0.7.0.0",
     "development_status": "Beta",
     "category": "Generic Modules/Property Management System",
     "website": "https://github.com/OCA/pms",
@@ -38,6 +38,7 @@
         "data/pms_modified_reservation_email_template.xml",
         "data/pms_cancelled_reservation_email_template.xml",
         "data/pms_precheckin_invitation_email_template.xml",
+        "data/pms_board_service_data.xml",
         "data/pms_data.xml",
         "data/traveller_report_paperformat.xml",
         "report/pms_folio.xml",
@@ -54,8 +55,6 @@
         "wizards/pms_booking_duplicate_views.xml",
         "views/pms_amenity_views.xml",
         "views/pms_amenity_type_views.xml",
-        "views/pms_board_service_views.xml",
-        "views/pms_board_service_room_type_views.xml",
         "views/pms_cancelation_rule_views.xml",
         "views/pms_checkin_partner_views.xml",
         "views/pms_ubication_views.xml",
@@ -74,6 +73,7 @@
         "views/pms_room_type_class_views.xml",
         "views/pms_availability_plan_views.xml",
         "views/pms_availability_plan_rule_views.xml",
+        "views/pms_inventory_rule_views.xml",
         "views/res_partner_views.xml",
         "views/product_pricelist_views.xml",
         "views/product_pricelist_item_views.xml",
@@ -87,6 +87,7 @@
         "views/traveller_report_template.xml",
         "wizards/wizard_split_join_swap_reservation.xml",
         "wizards/wizard_massive_changes.xml",
+        "wizards/wizard_massive_inventory_changes.xml",
         "wizards/wizard_advanced_filters.xml",
         "wizards/folio_payment_link_views.xml",
         "views/payment_transaction_views.xml",
@@ -118,6 +119,10 @@
     "assets": {
         "web.assets_frontend": [
             "pms/static/src/js/payment_form.js",
+        ],
+        "web.assets_backend": [
+            "pms/static/src/views/inventory_rule_list.esm.js",
+            "pms/static/src/views/inventory_rule_list.xml",
         ],
     },
     "pre_init_hook": "pre_init_hook",

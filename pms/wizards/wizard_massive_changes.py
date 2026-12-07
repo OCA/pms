@@ -2,6 +2,8 @@ import datetime
 
 from odoo import _, api, fields, models
 
+from ..models import date_ranges
+
 
 class AvailabilityWizard(models.TransientModel):
     _name = "pms.massive.changes.wizard"
@@ -56,7 +58,6 @@ class AvailabilityWizard(models.TransientModel):
     apply_pricelists_on = fields.Selection(
         selection=[
             ("room_types", "Room Types"),
-            ("board_services", "Board Services"),
             ("service", "Service"),
         ],
         default="room_types",
@@ -84,28 +85,6 @@ class AvailabilityWizard(models.TransientModel):
         compute="_compute_price_derived_room_type_ids",
     )
 
-    board_service_room_type_ids = fields.Many2many(
-        string="Room type's board services",
-        comodel_name="pms.board.service.room.type",
-        check_pms_properties=True,
-        compute="_compute_board_service_room_type_ids",
-        readonly=False,
-        store=True,
-    )
-
-    board_service = fields.Many2one(
-        comodel_name="product.product",
-        check_pms_properties=True,
-        domain="[('id', 'in',allowed_board_services)]",
-    )
-
-    allowed_board_services = fields.Many2many(
-        string="Allowed services",
-        comodel_name="product.product",
-        compute="_compute_allowed_board_services",
-        readonly=False,
-        store=True,
-    )
     service = fields.Many2one(
         comodel_name="product.product",
         check_pms_properties=True,
@@ -148,15 +127,6 @@ class AvailabilityWizard(models.TransientModel):
     )
     closed_arrival = fields.Boolean(
         default=False,
-    )
-    quota = fields.Integer(
-        help="Generic Quota assigned.",
-        default=-1,
-    )
-    max_avail = fields.Integer(
-        string="Max. Availability",
-        help="Maximum simultaneous availability on own Booking Engine.",
-        default=-1,
     )
     apply_on_monday = fields.Boolean(
         string="Apply Availability Rule on mondays",
@@ -207,16 +177,6 @@ class AvailabilityWizard(models.TransientModel):
 
     apply_max_stay_arrival = fields.Boolean(
         string="Apply changes to Max. Stay Arrival",
-        default=False,
-    )
-
-    apply_quota = fields.Boolean(
-        string="Apply changes to Quota",
-        default=False,
-    )
-
-    apply_max_avail = fields.Boolean(
-        string="Apply changes to Max. Avail.",
         default=False,
     )
 
@@ -286,10 +246,7 @@ class AvailabilityWizard(models.TransientModel):
     @api.depends("apply_pricelists_on")
     def _compute_room_type_ids(self):
         for record in self:
-            if (
-                record.apply_pricelists_on == "board_services"
-                or record.apply_pricelists_on == "service"
-            ):
+            if record.apply_pricelists_on == "service":
                 record.room_type_ids = False
 
     @api.depends(
@@ -334,87 +291,11 @@ class AvailabilityWizard(models.TransientModel):
             ._get_price_derivation(pricelist)
         )
 
-    @api.depends("apply_pricelists_on", "board_service")
-    def _compute_board_service_room_type_ids(self):
-        for record in self:
-            if (
-                record.apply_pricelists_on == "room_types"
-                or record.apply_pricelists_on == "service"
-            ):
-                record.board_service_room_type_ids = False
-                record.board_service = False
-            else:
-                if not record.board_service_room_type_ids:
-                    allowed_board_service_room_type_ids = []
-                    all_board_service_room_type_ids = self.env[
-                        "pms.board.service.room.type"
-                    ].search([])
-                    if record.board_service:
-                        for (
-                            board_service_room_type_id
-                        ) in all_board_service_room_type_ids:
-                            board_lines = (
-                                board_service_room_type_id.board_service_line_ids
-                            )
-                            if record.board_service in board_lines.mapped("product_id"):
-                                allowed_board_service_room_type_ids.append(
-                                    board_service_room_type_id.id
-                                )
-                    else:
-                        allowed_board_service_room_type_ids = (
-                            all_board_service_room_type_ids.ids
-                        )
-                    domain = []
-                    if allowed_board_service_room_type_ids:
-                        domain.append(("id", "in", allowed_board_service_room_type_ids))
-                    record.board_service_room_type_ids = (
-                        self.env["pms.board.service.room.type"].search(domain)
-                        if domain
-                        else False
-                    )
-
     @api.depends("apply_pricelists_on")
     def _compute_service(self):
         for record in self:
-            if (
-                record.apply_pricelists_on == "board_services"
-                or record.apply_pricelists_on == "room_types"
-            ):
+            if record.apply_pricelists_on == "room_types":
                 record.service = False
-
-    @api.depends("board_service_room_type_ids")
-    def _compute_allowed_board_services(self):
-        for record in self:
-            if not record.board_service_room_type_ids:
-                record.allowed_board_services = (
-                    self.env["pms.board.service.room.type"]
-                    .search([])
-                    .board_service_line_ids.mapped("product_id")
-                )
-            else:
-                product_ids = []
-                for bs_room_type_id in record.board_service_room_type_ids:
-                    tmp_list = bs_room_type_id.board_service_line_ids.mapped(
-                        "product_id"
-                    ).ids
-
-                    product_ids = (
-                        tmp_list
-                        if not product_ids
-                        else product_ids
-                        if record.board_service_room_type_ids
-                        else list(set(tmp_list) & set(product_ids))
-                    )
-
-                record.allowed_board_services = self.env["product.product"].search(
-                    [
-                        (
-                            "id",
-                            "in",
-                            product_ids,
-                        )
-                    ]
-                )
 
     def _rules_to_overwrite_by_plans(self, availability_plans):
         self.ensure_one()
@@ -426,14 +307,14 @@ class AvailabilityWizard(models.TransientModel):
         if self.room_type_ids:
             domain.append(("room_type_id", "in", self.room_type_ids.ids))
         if self.start_date:
-            domain.append(("date", ">=", self.start_date))
+            domain.append(("date_to", ">=", self.start_date))
         if self.end_date:
-            domain.append(("date", "<=", self.end_date))
+            domain.append(("date_from", "<=", self.end_date))
 
         rules = self.env["pms.availability.plan.rule"]
         if self.start_date and self.end_date:
             rules = rules.search(domain)
-            if not self.apply_on_all_week and self.start_date and self.end_date:
+            if not self.apply_on_all_week:
                 week_days_to_apply = (
                     self.apply_on_monday,
                     self.apply_on_tuesday,
@@ -443,11 +324,26 @@ class AvailabilityWizard(models.TransientModel):
                     self.apply_on_saturday,
                     self.apply_on_sunday,
                 )
+                # A range spans several week days, so it is touched when ANY
+                # of the nights it shares with the window falls on a day that
+                # is marked.
                 rules = rules.filtered(
-                    lambda x: week_days_to_apply[x.date.timetuple()[6]]
+                    lambda rule, days=week_days_to_apply: self._covers_week_day(
+                        rule, days
+                    )
                 )
 
         return rules
+
+    def _covers_week_day(self, rule, week_days_to_apply):
+        """Whether the rule has a night on a marked week day, inside the window."""
+        self.ensure_one()
+        start = max(rule.date_from, self.start_date)
+        end = min(rule.date_to, self.end_date)
+        return any(
+            week_days_to_apply[(start + datetime.timedelta(days=offset)).timetuple()[6]]
+            for offset in range((end - start).days + 1)
+        )
 
     @api.depends(
         "start_date",
@@ -462,8 +358,6 @@ class AvailabilityWizard(models.TransientModel):
         "apply_on_sunday",
         "apply_on_all_week",
         "availability_plan_ids",
-        "apply_quota",
-        "apply_max_avail",
         "apply_min_stay",
         "apply_min_stay_arrival",
         "apply_max_stay",
@@ -478,8 +372,6 @@ class AvailabilityWizard(models.TransientModel):
         "closed",
         "closed_arrival",
         "closed_departure",
-        "quota",
-        "max_avail",
     )
     def _compute_rules_to_overwrite(self):
         for record in self:
@@ -499,8 +391,6 @@ class AvailabilityWizard(models.TransientModel):
         "start_date",
         "end_date",
         "room_type_ids",
-        "board_service_room_type_ids",
-        "board_service",
         "service",
         "apply_pricelists_on",
         "date_types",
@@ -560,8 +450,6 @@ class AvailabilityWizard(models.TransientModel):
                 product_ids = self.generate_product_ids_to_filter(
                     record.apply_pricelists_on,
                     record.room_type_ids,
-                    record.board_service_room_type_ids,
-                    record.board_service,
                     record.service,
                 )
                 if product_ids:
@@ -570,14 +458,6 @@ class AvailabilityWizard(models.TransientModel):
                             "product_id",
                             "in",
                             product_ids,
-                        )
-                    )
-                if record.board_service_room_type_ids:
-                    domain.append(
-                        (
-                            "board_service_room_type_id",
-                            "in",
-                            record.board_service_room_type_ids.ids,
                         )
                     )
                 week_days_to_apply = (
@@ -655,8 +535,6 @@ class AvailabilityWizard(models.TransientModel):
         self,
         apply_pricelists_on,
         room_type_ids,
-        board_service_room_type_ids,
-        board_service,
         service,
     ):
         product_ids = False
@@ -672,30 +550,8 @@ class AvailabilityWizard(models.TransientModel):
                 .mapped("product_id")
                 .ids
             )
-        elif apply_pricelists_on == "board_services":
-            if board_service:
-                product_ids = [board_service.id]
-            elif not board_service_room_type_ids and not board_service:
-                product_ids = (
-                    self.env["pms.board.service.room.type"]
-                    .search([])
-                    .board_service_line_ids.mapped("product_id")
-                    .ids
-                )
-            else:
-                bsrti = board_service_room_type_ids
-                product_ids = bsrti.board_service_line_ids.mapped("product_id").ids
-
         elif apply_pricelists_on == "service":
             domain = []
-            product_ids_board_services = (
-                self.env["pms.board.service.room.type"]
-                .search([])
-                .board_service_line_ids.mapped("product_id")
-                .ids
-            )
-            if product_ids_board_services:
-                domain.append(("id", "not in", product_ids_board_services))
             if service:
                 domain.append(("id", "=", service.id))
             product_ids = self.env["product.product"].search(domain).ids
@@ -751,57 +607,6 @@ class AvailabilityWizard(models.TransientModel):
         return new_items
 
     @api.model
-    def create_pricelists_items_board_services(
-        self,
-        board_service_room_type_ids,
-        pricelist_ids,
-        board_service,
-        price,
-        min_quantity,
-        pms_property,
-        date_types,
-        date,
-    ):
-        new_items = []
-        for bs_room_type in board_service_room_type_ids:
-            for pricelist in pricelist_ids:
-                if board_service:
-                    vals = {
-                        "pricelist_id": pricelist.id,
-                        "compute_price": "fixed",
-                        "applied_on": "0_product_variant",
-                        "product_id": board_service.id,
-                        "board_service_room_type_id": bs_room_type.id,
-                        "fixed_price": price,
-                        "min_quantity": min_quantity,
-                        "pms_property_ids": [pms_property.id],
-                    }
-                    vals = self.generate_dates_vals(date_types, vals, date)
-
-                    pricelist_item = self.env["product.pricelist.item"].create(vals)
-                    new_items.append(pricelist_item.id)
-
-                else:
-                    for (
-                        board_service_line
-                    ) in bs_room_type.pms_board_service_id.board_service_line_ids:
-                        vals = {
-                            "pricelist_id": pricelist.id,
-                            "compute_price": "fixed",
-                            "applied_on": "0_product_variant",
-                            "product_id": board_service_line.product_id.id,
-                            "board_service_room_type_id": bs_room_type.id,
-                            "fixed_price": price,
-                            "min_quantity": min_quantity,
-                            "pms_property_ids": [pms_property.id],
-                        }
-                        vals = self.generate_dates_vals(date_types, vals, date)
-
-                        pricelist_item = self.env["product.pricelist.item"].create(vals)
-                        new_items.append(pricelist_item.id)
-        return new_items
-
-    @api.model
     def create_availability_plans_rules(
         self,
         room_types,
@@ -814,17 +619,14 @@ class AvailabilityWizard(models.TransientModel):
         apply_max_stay,
         max_stay_arrival,
         apply_max_stay_arrival,
-        quota,
-        apply_quota,
-        max_avail,
-        apply_max_avail,
         closed,
         apply_closed,
         closed_arrival,
         apply_closed_arrival,
         closed_departure,
         apply_closed_departure,
-        date,
+        date_from,
+        date_to,
         rules_to_overwrite,
         pms_property,
     ):
@@ -845,8 +647,6 @@ class AvailabilityWizard(models.TransientModel):
                     if apply_max_stay_arrival
                     else {}
                 )
-                vals.update({"quota": quota} if apply_quota else {})
-                vals.update({"max_avail": max_avail} if apply_max_avail else {})
 
                 vals.update({"closed": closed} if apply_closed else {})
                 vals.update(
@@ -858,24 +658,26 @@ class AvailabilityWizard(models.TransientModel):
                     else {}
                 )
 
-                if date in rules_to_overwrite.mapped(
-                    "date"
-                ) and room_type in rules_to_overwrite.mapped("room_type_id"):
-                    overwrite = rules_to_overwrite.filtered(
-                        lambda x, rt=room_type: x.room_type_id == rt
-                        and x.date == date
-                        and x.pms_property_id.id == pms_property.id
-                    )
+                # Only a rule covering exactly this period is rewritten.
+                # Anything else is written on top and resolved when reading,
+                # so a season does not have to be cut up to change a week.
+                overwrite = rules_to_overwrite.filtered(
+                    lambda x, rt=room_type, plan=avail_plan_id: x.room_type_id == rt
+                    and x.availability_plan_id == plan
+                    and x.date_from == date_from
+                    and x.date_to == date_to
+                    and x.pms_property_id.id == pms_property.id
+                )
+                if overwrite:
                     overwrite.write(vals)
                     new_items += overwrite.ids
                 else:
                     plan_rule = self.env["pms.availability.plan.rule"].create(
                         {
                             "availability_plan_id": avail_plan_id.id,
-                            "date": date,
+                            "date_from": date_from,
+                            "date_to": date_to,
                             "room_type_id": room_type.id,
-                            "quota": quota,
-                            "max_avail": max_avail,
                             "min_stay": min_stay,
                             "min_stay_arrival": min_stay_arrival,
                             "max_stay": max_stay,
@@ -948,27 +750,27 @@ class AvailabilityWizard(models.TransientModel):
 
         # dates between start and end (both included)
         items = []
-        for date in [
-            self.start_date + datetime.timedelta(days=x)
-            for x in range(0, (self.end_date - self.start_date).days + 1)
-        ]:
-            if (
-                not self.apply_on_all_week
-                and not week_days_to_apply[date.timetuple()[6]]
-            ):
-                continue
+        dates = []
+        for offset in range(0, (self.end_date - self.start_date).days + 1):
+            date = self.start_date + datetime.timedelta(days=offset)
+            if self.apply_on_all_week or week_days_to_apply[date.timetuple()[6]]:
+                dates.append(date)
 
-            if not self.room_type_ids:
-                room_types = self.env["pms.room.type"].search(
-                    [
-                        "|",
-                        ("pms_property_ids", "=", False),
-                        ("pms_property_ids", "in", self.pms_property_ids.ids),
-                    ]
-                )
-            else:
-                room_types = self.room_type_ids
+        if not self.room_type_ids:
+            room_types = self.env["pms.room.type"].search(
+                [
+                    "|",
+                    ("pms_property_ids", "=", False),
+                    ("pms_property_ids", "in", self.pms_property_ids.ids),
+                ]
+            )
+        else:
+            room_types = self.room_type_ids
 
+        if self.massive_changes_on == "availability_plan":
+            return self._apply_availability_plan_changes(dates, room_types)
+
+        for date in dates:
             for pms_property in self.pms_property_ids:
                 if (
                     self.massive_changes_on == "pricelist"
@@ -985,22 +787,6 @@ class AvailabilityWizard(models.TransientModel):
                             self.date_types,
                         )
                         items = items + new_items if new_items else items
-
-                elif (
-                    self.massive_changes_on == "pricelist"
-                    and self.apply_pricelists_on == "board_services"
-                ):
-                    new_items = self.create_pricelists_items_board_services(
-                        self.board_service_room_type_ids,
-                        self.pricelist_ids,
-                        self.board_service,
-                        self.price,
-                        self.min_quantity,
-                        pms_property,
-                        self.date_types,
-                        date,
-                    )
-                    items = items + new_items if new_items else items
 
                 elif (
                     self.massive_changes_on == "pricelist"
@@ -1023,31 +809,41 @@ class AvailabilityWizard(models.TransientModel):
                                 vals
                             )
                             items.append(pricelist_item.id)
-                elif self.massive_changes_on == "availability_plan":
-                    new_items = self.create_availability_plans_rules(
-                        room_types,
-                        self.availability_plan_ids,
-                        self.min_stay,
-                        self.apply_min_stay,
-                        self.min_stay_arrival,
-                        self.apply_min_stay_arrival,
-                        self.max_stay,
-                        self.apply_max_stay,
-                        self.max_stay_arrival,
-                        self.apply_max_stay_arrival,
-                        self.quota,
-                        self.apply_quota,
-                        self.max_avail,
-                        self.apply_max_avail,
-                        self.closed,
-                        self.apply_closed,
-                        self.closed_arrival,
-                        self.apply_closed_arrival,
-                        self.closed_departure,
-                        self.apply_closed_departure,
-                        date,
-                        self.rules_to_overwrite,
-                        pms_property,
-                    )
-                    items = items + new_items if new_items else items
+        return items
+
+    def _apply_availability_plan_changes(self, dates, room_types):
+        """Write the restrictions of the wizard as the fewest ranges.
+
+        The rules cover a period, so the nights selected are collapsed before
+        writing: a change over a season lands as one rule per room type and
+        plan, and a week day selection breaks it into as many ranges as the
+        pattern needs.
+        """
+        self.ensure_one()
+        items = []
+        for date_from, date_to in date_ranges.collapse_dates(dates):
+            for pms_property in self.pms_property_ids:
+                new_items = self.create_availability_plans_rules(
+                    room_types,
+                    self.availability_plan_ids,
+                    self.min_stay,
+                    self.apply_min_stay,
+                    self.min_stay_arrival,
+                    self.apply_min_stay_arrival,
+                    self.max_stay,
+                    self.apply_max_stay,
+                    self.max_stay_arrival,
+                    self.apply_max_stay_arrival,
+                    self.closed,
+                    self.apply_closed,
+                    self.closed_arrival,
+                    self.apply_closed_arrival,
+                    self.closed_departure,
+                    self.apply_closed_departure,
+                    date_from,
+                    date_to,
+                    self.rules_to_overwrite,
+                    pms_property,
+                )
+                items = items + new_items if new_items else items
         return items

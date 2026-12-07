@@ -9,7 +9,6 @@
                     <field name="massive_changes_on" invisible="1" />
                     <field name="avail_readonly" invisible="1" />
                     <field name="pricelist_readonly" invisible="1" />
-                    <field name="allowed_board_services" invisible="1" />
                 </group>
                 <div class="row">
                     <div class="col-5">
@@ -72,19 +71,6 @@
                                 widget="many2many_tags"
                                 options="{'no_create': True,'no_open': True}"
                                 attrs="{'invisible':[('price_derived_room_type_ids', '=', [])]}"
-                            />
-                            <field
-                                name="board_service_room_type_ids"
-                                widget="many2many_tags"
-                                options="{'no_create': True,'no_open': True}"
-                                attrs="{'invisible':['|', ('apply_pricelists_on','!=','board_services'),('massive_changes_on', '=','availability_plan')],
-                                'required': [('apply_pricelists_on','=','board_services')]}"
-                            />
-                            <field
-                                name="board_service"
-                                options="{'no_create': True,'no_open': True}"
-                                attrs="{'invisible':['|', ('apply_pricelists_on','!=','board_services'),('massive_changes_on', '=','availability_plan')],
-                                'required': [('apply_pricelists_on','=','board_services')]}"
                             />
                             <field
                                 name="service"
@@ -314,47 +300,6 @@
                     </div>
                 </div>
                 <div class="row pt-4">
-                    <div class="col-4 pr-0">
-                        <div class="border h-100  pt-2 px-2 ">
-                            <div class="row">
-                                <div class="col-2">
-                                    <field name="apply_quota" widget="boolean_toggle" />
-                                </div>
-                                <div class="col-6">
-                                    <label for="quota" />
-                                </div>
-                                <div class="col-4">
-                                    <field
-                                            name="quota"
-                                            nolabel="1"
-                                            attrs="{'invisible':[('apply_quota','=',False)], 'required':[('apply_quota','=',True)]}"
-                                        />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-5 pr-0">
-                        <div class="border h-100  pt-2 px-2">
-                            <div class="row">
-                                <div class="col-2">
-                                    <field
-                                            name="apply_max_avail"
-                                            widget="boolean_toggle"
-                                        />
-                                </div>
-                                <div class="col-6">
-                                    <label for="max_avail" />
-                                </div>
-                                <div class="col-4">
-                                    <field
-                                            name="max_avail"
-                                            nolabel="1"
-                                            attrs="{'invisible':[('apply_max_avail','=',False)],'required':[('apply_max_avail','=',True)]}"
-                                        />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     <div class="col-3">
                         <div class="border h-100 pt-2 px-2">
                             <div class="row">
@@ -415,16 +360,9 @@
                     attrs="{'invisible':[('massive_changes_on','=','pricelist')]}"
                 >
                     <tree>
-                        <field name="date" />
+                        <field name="date_from" />
+                        <field name="date_to" />
                         <field name="room_type_id" />
-                        <field
-                            name="quota"
-                            attrs="{'column_invisible':[('parent.apply_quota', '==', False)]}"
-                        />
-                        <field
-                            name="max_avail"
-                            attrs="{'column_invisible':[('parent.apply_max_avail', '==', False)]}"
-                        />
                         <field
                             name="min_stay"
                             attrs="{'column_invisible':[('parent.apply_min_stay', '==', False)]}"
@@ -469,7 +407,6 @@
                      <tree>
                          <field name="pricelist_id" />
                          <field string="Applicable on" name="name" />
-                         <field name="board_service_room_type_id" />
                          <field string="Sale Date Start" name="date_start" />
                          <field string="Sale Date End" name="date_end" />
                          <field name="date_start_consumption" />

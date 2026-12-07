@@ -29,6 +29,7 @@
                     </div>
                     <group>
                         <field name="active" widget="boolean_toggle" />
+                        <field name="parent_id" options="{'no_create': True}" />
                         <field
                             name="pms_property_ids"
                             widget="many2many_tags"
@@ -42,6 +43,22 @@
                     </group>
                     <separator string="Availability Rules" />
                     <field name="rule_ids" nolabel="1" />
+                    <separator string="Board Service Rules" />
+                    <field name="board_rule_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field
+                                name="pms_property_id"
+                                options="{'no_create': True}"
+                            />
+                            <field
+                                name="board_service_id"
+                                options="{'no_create': True}"
+                            />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="closed" />
+                        </tree>
+                    </field>
                 </sheet>
             </form>
         </field>
@@ -53,6 +70,7 @@
         <field name="arch" type="xml">
             <tree name="Availability Plans">
                 <field name="name" />
+                <field name="parent_id" optional="show" />
                 <field name="pms_property_ids" widget="many2many_tags" />
                 <field
                     name="pms_pricelist_ids"

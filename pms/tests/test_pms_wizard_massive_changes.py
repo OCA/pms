@@ -22,8 +22,8 @@ class TestPmsWizardMassiveChanges(TestPms):
 
     def test_num_availability_rules_create(self):
         """
-        Rules should be created consistently for 1,2,3,4 days
-        subtests: {1 day -> 1 rule, n days -> n rules}
+        A period should land as ONE rule covering it.
+        subtests: {1 day, 2 days, 3 days, 4 days}
         """
         # ARRANGE
         room_type_double = self.env["pms.room.type"].create(
@@ -36,31 +36,35 @@ class TestPmsWizardMassiveChanges(TestPms):
         )
         for days in [0, 1, 2, 3]:
             with self.subTest(k=days):
-                num_exp_rules_to_create = days + 1
+                date_to = fields.date.today() + datetime.timedelta(days=days)
                 # ACT
                 self.env["pms.massive.changes.wizard"].create(
                     {
                         "massive_changes_on": "availability_plan",
                         "availability_plan_ids": [(6, 0, [self.availability_plan1.id])],
                         "start_date": fields.date.today(),
-                        "end_date": fields.date.today() + datetime.timedelta(days=days),
+                        "end_date": date_to,
                         "room_type_ids": [(6, 0, [room_type_double.id])],
                         "pms_property_ids": [self.pms_property1.id],
                     }
                 ).apply_massive_changes()
                 # ASSERT
+                rules = self.availability_plan1.rule_ids.filtered(
+                    lambda rule, end=date_to: rule.date_from == fields.date.today()
+                    and rule.date_to == end
+                )
                 self.assertEqual(
-                    len(self.availability_plan1.rule_ids),
-                    num_exp_rules_to_create,
-                    "the number of rules created should contains all the "
-                    "days between start and finish (both included)",
+                    len(rules),
+                    1,
+                    "the period should land as a single rule covering it, "
+                    "not as one rule per night",
                 )
 
     def test_num_availability_rules_create_no_room_type(self):
         """
-        Rules should be created consistently for all rooms & days.
-        (days * num rooom types)
-        Create rules for 4 days and for all room types.
+        Rules should be created consistently for all room types.
+        Create rules over 4 days for all room types: one rule each, since a
+        record covers the whole period.
         """
         # ARRANGE
         date_from = fields.date.today()
@@ -73,7 +77,7 @@ class TestPmsWizardMassiveChanges(TestPms):
                 ("pms_property_ids", "in", self.pms_property1.id),
             ]
         )
-        num_exp_rules_to_create = ((date_to - date_from).days + 1) * num_room_types
+        num_exp_rules_to_create = num_room_types
 
         # ACT
         self.env["pms.massive.changes.wizard"].create(
@@ -90,8 +94,18 @@ class TestPmsWizardMassiveChanges(TestPms):
         self.assertEqual(
             len(self.availability_plan1.rule_ids),
             num_exp_rules_to_create,
-            "the number of rules created by the wizard should consider all "
-            "room types",
+            "the wizard should create one rule per room type, covering the "
+            "whole period",
+        )
+        self.assertEqual(
+            self.availability_plan1.rule_ids.mapped("date_from"),
+            [date_from] * num_room_types,
+            "every rule should start on the first day of the period",
+        )
+        self.assertEqual(
+            self.availability_plan1.rule_ids.mapped("date_to"),
+            [date_to] * num_room_types,
+            "every rule should end on the last day of the period",
         )
 
     def test_value_availability_rules_create(self):
@@ -115,8 +129,6 @@ class TestPmsWizardMassiveChanges(TestPms):
             "start_date": date_from,
             "end_date": date_to,
             "room_type_ids": [(6, 0, [room_type_double.id])],
-            "quota": 50,
-            "max_avail": 5,
             "min_stay": 10,
             "min_stay_arrival": 10,
             "max_stay": 10,
@@ -185,6 +197,9 @@ class TestPmsWizardMassiveChanges(TestPms):
                 # ARRANGE
                 wizard.write(
                     {
+                        # Without this the week day selection is ignored and
+                        # the whole period applies.
+                        "apply_on_all_week": False,
                         "apply_on_monday": test_case[0],
                         "apply_on_tuesday": test_case[1],
                         "apply_on_wednesday": test_case[2],
@@ -196,64 +211,20 @@ class TestPmsWizardMassiveChanges(TestPms):
                 )
                 # ACT
                 wizard.apply_massive_changes()
-                availability_rules = self.availability_plan1.rule_ids.sorted(
-                    key=lambda s: s.date
-                )
                 # ASSERT
+                rules = self.availability_plan1.rule_ids.filtered(
+                    lambda rule, day=index: rule.date_from.timetuple()[6] == day
+                )
                 self.assertTrue(
-                    availability_rules[index].date.timetuple()[6] == index
-                    and test_case[index],
+                    rules,
                     "Rule not created on correct day of week.",
                 )
-
-    def test_no_overwrite_values_not_setted(self):
-        """
-        A rule value shouldnt overwrite with the default values
-        another rules for the same day and room type.
-        Create a rule with quota and another rule for the same date with max
-        avail. Should not overwrite quota.
-        """
-        # ARRANGE
-        room_type_double = self.env["pms.room.type"].create(
-            {
-                "pms_property_ids": [self.pms_property1.id],
-                "name": "Double Test",
-                "default_code": "DBL_Test",
-                "class_id": self.room_type_class1.id,
-            }
-        )
-        date = fields.date.today()
-        initial_quota = 20
-        self.env["pms.availability.plan.rule"].create(
-            {
-                "availability_plan_id": self.availability_plan1.id,
-                "room_type_id": room_type_double.id,
-                "date": date,
-                "quota": initial_quota,
-                "pms_property_id": self.pms_property1.id,
-            }
-        )
-        vals_wizard = {
-            "massive_changes_on": "availability_plan",
-            "availability_plan_ids": [(6, 0, [self.availability_plan1.id])],
-            "start_date": date,
-            "end_date": date,
-            "room_type_ids": [(6, 0, [room_type_double.id])],
-            "apply_max_avail": True,
-            "max_avail": 2,
-            "pms_property_ids": [self.pms_property1.id],
-        }
-        # ACT
-        self.env["pms.massive.changes.wizard"].create(
-            vals_wizard
-        ).apply_massive_changes()
-        # ASSERT
-        self.assertEqual(
-            self.availability_plan1.rule_ids[0].quota,
-            initial_quota,
-            "A rule value shouldnt overwrite with the default values "
-            "another rules for the same day and room type",
-        )
+                self.assertEqual(
+                    rules.mapped("date_from"),
+                    rules.mapped("date_to"),
+                    "A single week day gives ranges of one night, since the "
+                    "nights it selects are not consecutive.",
+                )
 
     def test_several_availability_plans(self):
         """
@@ -424,57 +395,6 @@ class TestPmsWizardMassiveChanges(TestPms):
             ),
             "The wizard should create as many rules as properties given.",
         )
-
-    def test_create_rule_existing_previous(self):
-        """
-        If there's a previous rule with some value and new values are set
-        that contains date of previuos value should overwrite the value.
-        """
-        # ARRANGE
-        room_type_double = self.env["pms.room.type"].create(
-            {
-                "pms_property_ids": [self.pms_property1.id],
-                "name": "Double Test",
-                "default_code": "DBL_Test",
-                "class_id": self.room_type_class1.id,
-            }
-        )
-        date = fields.date.today()
-        initial_quota = 20
-        self.env["pms.availability.plan.rule"].create(
-            {
-                "availability_plan_id": self.availability_plan1.id,
-                "room_type_id": room_type_double.id,
-                "date": date,
-                "quota": initial_quota,
-                "pms_property_id": self.pms_property1.id,
-            }
-        )
-        vals_wizard = {
-            "massive_changes_on": "availability_plan",
-            "availability_plan_ids": [(6, 0, [self.availability_plan1.id])],
-            "start_date": date,
-            "end_date": fields.date.today() + datetime.timedelta(days=1),
-            "room_type_ids": [(6, 0, [room_type_double.id])],
-            "apply_quota": True,
-            "quota": 20,
-            "pms_property_ids": [self.pms_property1.id],
-        }
-
-        # ACT
-        self.env["pms.massive.changes.wizard"].create(
-            vals_wizard
-        ).apply_massive_changes()
-
-        # ASSERT
-        self.assertEqual(
-            self.availability_plan1.rule_ids[0].quota,
-            initial_quota,
-            "A rule value shouldnt overwrite with the default values "
-            "another rules for the same day and room type",
-        )
-
-    # MASSIVE CHANGE WIZARD TESTS ON PRICELIST ITEMS
 
     def test_pricelist_items_create(self):
         """
@@ -776,413 +696,51 @@ class TestPmsWizardMassiveChanges(TestPms):
             "The wizard should create as many items as room types given.",
         )
 
-    def test_one_board_service_room_type_no_board_service(self):
+    def test_board_service_variant_price_overwrites_only_its_items(self):
         """
-        Call to wizard with one board service room type and no
-        board service.
-        The wizard must create as many pricelist items as there
-        are services on the given board service.
-        """
-        # ARRANGE
-        room_type_single = self.env["pms.room.type"].create(
-            {
-                "pms_property_ids": [self.pms_property1.id],
-                "name": "Double Test",
-                "default_code": "DBL_Test",
-                "class_id": self.room_type_class1.id,
-            }
-        )
-        board_service_only_breakfast = self.env["pms.board.service"].create(
-            {
-                "name": "Test Only Breakfast",
-                "default_code": "CB1",
-                "pms_property_ids": [self.pms_property1.id],
-            }
-        )
-        service_breakfast = self.env["product.product"].create(
-            {"name": "Test Breakfast"}
-        )
-        board_service_single = self.env["pms.board.service.room.type"].create(
-            {
-                "pms_room_type_id": room_type_single.id,
-                "pms_board_service_id": board_service_only_breakfast.id,
-                "pms_property_id": self.pms_property1.id,
-            }
-        )
-        board_service_line_single_1 = self.env["pms.board.service.line"].create(
-            {
-                "product_id": service_breakfast.id,
-                "pms_board_service_id": board_service_only_breakfast.id,
-                "adults": True,
-            }
-        )
-        date_from = fields.date.today()
-        date_to = fields.date.today()
-        wizard_result = self.env["pms.massive.changes.wizard"].create(
-            {
-                "massive_changes_on": "pricelist",
-                "pricelist_ids": [(6, 0, [self.pricelist1.id])],
-                "apply_pricelists_on": "board_services",
-                "board_service_room_type_ids": [
-                    (
-                        6,
-                        0,
-                        [board_service_single.id],
-                    )
-                ],
-                "pms_property_ids": [self.pms_property1.id],
-                "start_date": date_from,
-                "end_date": date_to,
-                "date_types": "consumption_dates",
-            }
-        )
-        # ACT
-        wizard_result.apply_massive_changes()
-
-        items_created = self.env["product.pricelist.item"].search(
-            [
-                ("pricelist_id", "=", self.pricelist1.id),
-                ("pms_property_ids", "=", self.pms_property1.id),
-                ("product_id", "=", board_service_line_single_1.product_id.id),
-            ]
-        )
-        # ASSERT
-        self.assertIn(
-            service_breakfast,
-            items_created.mapped("product_id"),
-            "The wizard must create as many pricelist items as there "
-            "are services on the given board service.",
-        )
-
-    def test_one_board_service_room_type_with_board_service(self):
-        """
-        Call to wizard with one board service room type and
-        board service.
-        The wizard must create one pricelist items with
-        the board service given.
+        A board service variant is priced as a service. Pricing it again on
+        the same dates replaces its previous price and leaves the prices of
+        the other products of those dates untouched.
         """
         # ARRANGE
-        room_type_single = self.env["pms.room.type"].create(
-            {
-                "pms_property_ids": [self.pms_property1.id],
-                "name": "Double Test",
-                "default_code": "DBL_Test",
-                "class_id": self.room_type_class1.id,
-            }
+        board_service = self._create_board_service(
+            "Test Breakfast", guests=("adult", "child")
         )
-        board_service_only_breakfast = self.env["pms.board.service"].create(
-            {
-                "name": "Test Only Breakfast",
-                "default_code": "CB1",
-                "pms_property_ids": [self.pms_property1.id],
-            }
-        )
-        service_breakfast = self.env["product.product"].create(
-            {"name": "Test Breakfast"}
-        )
-        board_service_single = self.env["pms.board.service.room.type"].create(
-            {
-                "pms_room_type_id": room_type_single.id,
-                "pms_board_service_id": board_service_only_breakfast.id,
-                "pms_property_id": self.pms_property1.id,
-            }
-        )
-        board_service_line_single_1 = self.env["pms.board.service.line"].create(
-            {
-                "product_id": service_breakfast.id,
-                "pms_board_service_id": board_service_only_breakfast.id,
-                "adults": True,
-            }
-        )
+        child_breakfast = self._board_service_variant(board_service, "children")
+        adult_breakfast = self._board_service_variant(board_service, "adults")
         date_from = fields.date.today()
         date_to = fields.date.today()
-        wizard_result = self.env["pms.massive.changes.wizard"].create(
-            {
-                "massive_changes_on": "pricelist",
-                "pricelist_ids": [(6, 0, [self.pricelist1.id])],
-                "apply_pricelists_on": "board_services",
-                "board_service_room_type_ids": [
-                    (
-                        6,
-                        0,
-                        [board_service_single.id],
-                    )
-                ],
-                "board_service": board_service_line_single_1.product_id.id,
-                "pms_property_ids": [self.pms_property1.id],
-                "start_date": date_from,
-                "end_date": date_to,
-                "date_types": "consumption_dates",
-            }
-        )
-        # ACT
-        wizard_result.apply_massive_changes()
 
-        items_created = self.env["product.pricelist.item"].search(
+        def price_service(service, price):
+            self.env["pms.massive.changes.wizard"].create(
+                {
+                    "massive_changes_on": "pricelist",
+                    "pricelist_ids": [(6, 0, [self.pricelist1.id])],
+                    "apply_pricelists_on": "service",
+                    "service": service.id,
+                    "price": price,
+                    "pms_property_ids": [self.pms_property1.id],
+                    "start_date": date_from,
+                    "end_date": date_to,
+                    "date_types": "consumption_dates",
+                }
+            ).apply_massive_changes()
+
+        price_service(adult_breakfast, 10)
+        price_service(child_breakfast, 5)
+        # ACT
+        price_service(child_breakfast, 4)
+        # ASSERT
+        items = self.env["product.pricelist.item"].search(
             [
                 ("pricelist_id", "=", self.pricelist1.id),
-                ("pms_property_ids", "=", self.pms_property1.id),
-                ("product_id", "=", board_service_line_single_1.product_id.id),
+                ("product_id", "in", board_service.product_variant_ids.ids),
             ]
         )
-        # ASSERT
-        self.assertIn(
-            service_breakfast,
-            items_created.mapped("product_id"),
-            "The wizard must create one pricelist items with "
-            " the board service given.",
-        )
-
-    def test_several_board_service_room_type_no_board_service(self):
-        """
-        Call to wizard with several board service room type and no
-        board service.
-        The wizard must create as many pricelist items as there
-        are services on the given board services.
-        """
-        # ARRANGE
-        room_type_single = self.env["pms.room.type"].create(
-            {
-                "pms_property_ids": [self.pms_property1.id],
-                "name": "Double Test",
-                "default_code": "SNG_Test",
-                "class_id": self.room_type_class1.id,
-            }
-        )
-        room_type_double = self.env["pms.room.type"].create(
-            {
-                "pms_property_ids": [self.pms_property1.id],
-                "name": "Double Test",
-                "default_code": "DBL_Test",
-                "class_id": self.room_type_class1.id,
-            }
-        )
-        board_service_only_breakfast = self.env["pms.board.service"].create(
-            {
-                "name": "Test Only Breakfast",
-                "default_code": "CB1",
-                "pms_property_ids": [self.pms_property1.id],
-            }
-        )
-        board_service_half_board = self.env["pms.board.service"].create(
-            {
-                "name": "Test Half Board",
-                "default_code": "CB2",
-                "pms_property_ids": [self.pms_property1.id],
-            }
-        )
-        service_breakfast = self.env["product.product"].create(
-            {"name": "Test Breakfast"}
-        )
-        service_dinner = self.env["product.product"].create({"name": "Test Dinner"})
-        board_service_single = self.env["pms.board.service.room.type"].create(
-            {
-                "pms_room_type_id": room_type_single.id,
-                "pms_board_service_id": board_service_only_breakfast.id,
-                "pms_property_id": self.pms_property1.id,
-            }
-        )
-        board_service_double = self.env["pms.board.service.room.type"].create(
-            {
-                "pms_room_type_id": room_type_double.id,
-                "pms_board_service_id": board_service_half_board.id,
-                "pms_property_id": self.pms_property1.id,
-            }
-        )
-        self.env["pms.board.service.line"].create(
-            {
-                "product_id": service_breakfast.id,
-                "pms_board_service_id": board_service_only_breakfast.id,
-                "adults": True,
-            }
-        )
-        self.env["pms.board.service.line"].create(
-            {
-                "product_id": service_breakfast.id,
-                "pms_board_service_id": board_service_half_board.id,
-                "adults": True,
-            }
-        )
-        self.env["pms.board.service.line"].create(
-            {
-                "product_id": service_dinner.id,
-                "pms_board_service_id": board_service_half_board.id,
-                "adults": True,
-            }
-        )
-        date_from = fields.date.today()
-        date_to = fields.date.today()
-        product_ids_expected = (
-            board_service_double.pms_board_service_id.board_service_line_ids.mapped(
-                "product_id"
-            ).ids
-            + board_service_single.pms_board_service_id.board_service_line_ids.mapped(
-                "product_id"
-            ).ids
-        )
-        wizard_result = self.env["pms.massive.changes.wizard"].create(
-            {
-                "massive_changes_on": "pricelist",
-                "pricelist_ids": [(6, 0, [self.pricelist1.id])],
-                "apply_pricelists_on": "board_services",
-                "board_service_room_type_ids": [
-                    (
-                        6,
-                        0,
-                        [
-                            board_service_single.id,
-                            board_service_double.id,
-                        ],
-                    )
-                ],
-                "pms_property_ids": [self.pms_property1.id],
-                "start_date": date_from,
-                "end_date": date_to,
-                "date_types": "consumption_dates",
-            }
-        )
-        # ACT
-        wizard_result.apply_massive_changes()
-        items_created = self.env["product.pricelist.item"].search(
-            [
-                ("pricelist_id", "=", self.pricelist1.id),
-                ("pms_property_ids", "=", self.pms_property1.id),
-                ("product_id", "in", product_ids_expected),
-            ]
-        )
-        # ASSERT
         self.assertEqual(
-            set(product_ids_expected),
-            set(items_created.mapped("product_id").ids),
-            "The wizard should create as many pricelist items as there"
-            " are services on the given board services.",
-        )
-
-    def test_several_board_service_room_type_with_board_service(self):
-        """
-        Call to wizard with several board service room types and
-        board service.
-        The wizard must create as many pricelist items as there
-        are services on the given board services.
-        """
-        # ARRANGE
-        room_type_single = self.env["pms.room.type"].create(
-            {
-                "pms_property_ids": [self.pms_property1.id],
-                "name": "Double Test",
-                "default_code": "SNG_Test",
-                "class_id": self.room_type_class1.id,
-            }
-        )
-        room_type_double = self.env["pms.room.type"].create(
-            {
-                "pms_property_ids": [self.pms_property1.id],
-                "name": "Double Test",
-                "default_code": "DBL_Test",
-                "class_id": self.room_type_class1.id,
-            }
-        )
-        board_service_only_breakfast = self.env["pms.board.service"].create(
-            {
-                "name": "Test Only Breakfast",
-                "default_code": "CB1",
-                "pms_property_ids": [self.pms_property1.id],
-            }
-        )
-        board_service_half_board = self.env["pms.board.service"].create(
-            {
-                "name": "Test Half Board",
-                "default_code": "CB2",
-                "pms_property_ids": [self.pms_property1.id],
-            }
-        )
-        service_breakfast = self.env["product.product"].create(
-            {"name": "Test Breakfast"}
-        )
-        service_dinner = self.env["product.product"].create({"name": "Test Dinner"})
-        board_service_single = self.env["pms.board.service.room.type"].create(
-            {
-                "pms_room_type_id": room_type_single.id,
-                "pms_board_service_id": board_service_only_breakfast.id,
-                "pms_property_id": self.pms_property1.id,
-            }
-        )
-        board_service_double = self.env["pms.board.service.room.type"].create(
-            {
-                "pms_room_type_id": room_type_double.id,
-                "pms_board_service_id": board_service_half_board.id,
-                "pms_property_id": self.pms_property1.id,
-            }
-        )
-        self.env["pms.board.service.line"].create(
-            {
-                "product_id": service_breakfast.id,
-                "pms_board_service_id": board_service_only_breakfast.id,
-                "adults": True,
-            }
-        )
-        self.env["pms.board.service.line"].create(
-            {
-                "product_id": service_breakfast.id,
-                "pms_board_service_id": board_service_half_board.id,
-                "adults": True,
-            }
-        )
-        self.env["pms.board.service.line"].create(
-            {
-                "product_id": service_dinner.id,
-                "pms_board_service_id": board_service_half_board.id,
-                "adults": True,
-            }
-        )
-        date_from = fields.date.today()
-        date_to = fields.date.today()
-        board_service_id_double = board_service_double.pms_board_service_id
-        board_service_id_single = board_service_single.pms_board_service_id
-        product_ids_expected = list(
-            set(board_service_id_double.board_service_line_ids.mapped("product_id").ids)
-            & set(
-                board_service_id_single.board_service_line_ids.mapped("product_id").ids
-            )
-        )
-        wizard_result = self.env["pms.massive.changes.wizard"].create(
-            {
-                "massive_changes_on": "pricelist",
-                "pricelist_ids": [(6, 0, [self.pricelist1.id])],
-                "apply_pricelists_on": "board_services",
-                "board_service_room_type_ids": [
-                    (
-                        6,
-                        0,
-                        [
-                            board_service_single.id,
-                            board_service_double.id,
-                        ],
-                    )
-                ],
-                "board_service": service_breakfast.id,
-                "pms_property_ids": [self.pms_property1.id],
-                "start_date": date_from,
-                "end_date": date_to,
-                "date_types": "consumption_dates",
-            }
-        )
-        # ACT
-        wizard_result.apply_massive_changes()
-
-        items_created = self.env["product.pricelist.item"].search(
-            [
-                ("pricelist_id", "=", self.pricelist1.id),
-                ("pms_property_ids", "=", self.pms_property1.id),
-                ("product_id", "in", product_ids_expected),
-            ]
-        )
-        # ASSERT
-        self.assertEqual(
-            set(product_ids_expected),
-            set(items_created.mapped("product_id").ids),
-            "The wizard should create as many pricelist items as there"
-            " are services on the given board services.",
+            {(item.product_id, item.fixed_price) for item in items},
+            {(adult_breakfast, 10), (child_breakfast, 4)},
+            "Pricing a board service variant should only replace its own price",
         )
 
     def test_service(self):

@@ -11,6 +11,13 @@
             <form string="Property Room Type">
                 <sheet>
                     <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_inventory_rules"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-cubes"
+                            string="Inventory"
+                        />
                     </div>
                     <group colspan="4">
                         <group>
@@ -27,6 +34,8 @@
                         <group name="room_ids_group">
                             <field name="room_ids" widget="many2many_tags" />
                             <field name="total_rooms_count" />
+                            <field name="max_occupancy" />
+                            <field name="default_occupancy" />
                             <field name="default_max_avail" />
                             <field name="default_quota" />
                             <field name="min_price" />
@@ -70,35 +79,6 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="Board Services">
-                            <separator string="Board Services" />
-                            <field
-                                name="board_service_room_type_ids"
-                                colspan="4"
-                                nolabel="1"
-                                context="{'default_pms_room_type_id':id}"
-                            >
-                                <tree editable="bottom">
-                                    <field name="by_default" />
-                                    <field name="pms_room_type_id" invisible="1" />
-                                    <field name="pms_board_service_id" />
-                                    <field name="amount" />
-                                    <field name="pms_property_id" />
-                                    <button
-                                        title="View Board Services"
-                                        type="object"
-                                        class="oe_stat_button"
-                                        id="go_board_lines"
-                                        icon="fa-2x fa-bars"
-                                        name="open_board_lines_form"
-                                    />
-                                    <field
-                                        name="pricelist_ids"
-                                        widget="many2many_tags"
-                                    />
-                                </tree>
-                            </field>
-                        </page>
                         <page string="Room Amenities">
                             <separator string="Room Amenities" />
                             <field name="room_amenity_ids" colspan="4" nolabel="1" />

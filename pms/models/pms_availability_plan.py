@@ -3,7 +3,8 @@
 
 import datetime
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
 from odoo.tools import DEFAULT_SERVER_DATE_FORMAT
 
 
@@ -45,15 +46,68 @@ class PmsAvailabilityPlan(models.Model):
         inverse_name="availability_plan_id",
         check_pms_properties=True,
     )
+    board_rule_ids = fields.One2many(
+        string="Board Service Rules",
+        help="Board services closed on some dates in the pricelists of the plan",
+        comodel_name="pms.availability.plan.board.rule",
+        inverse_name="availability_plan_id",
+        check_pms_properties=True,
+    )
 
     active = fields.Boolean(
         help="If unchecked, it will allow you to hide the "
         "Availability plan without removing it.",
         default=True,
     )
+    parent_id = fields.Many2one(
+        string="Inherits From",
+        help="Plan this one falls back to. A night this plan does not "
+        "configure takes the rule of its parent, and so on up the chain.",
+        comodel_name="pms.availability.plan",
+        ondelete="restrict",
+        index=True,
+    )
+    child_ids = fields.One2many(
+        string="Inherited By",
+        comodel_name="pms.availability.plan",
+        inverse_name="parent_id",
+    )
+
+    @api.constrains("parent_id")
+    def _check_parent_recursion(self):
+        if not self._check_recursion():
+            raise ValidationError(_("An availability plan cannot inherit from itself."))
+
+    def _inheritance_chain(self):
+        """Plans whose rules apply to this one, and how far down each sits.
+
+        NOTE: ``parent_id`` is deliberately NOT declared with
+        ``check_pms_properties``. A parent open to every property is the
+        normal case for a plan meant to be inherited, and the properties a
+        child can actually override in are already settled by its own rules,
+        which are checked against it.
+
+        :return: ``{plan_id: depth}``, the root of the chain being 0 and this
+            plan the deepest.
+        """
+        self.ensure_one()
+        chain, plan = [], self
+        # The constraint keeps the chain from closing on itself; the guard is
+        # there so that data that predates it cannot hang the server.
+        while plan and plan.id not in chain:
+            chain.append(plan.id)
+            plan = plan.parent_id
+        last = len(chain) - 1
+        return {plan_id: last - index for index, plan_id in enumerate(chain)}
 
     @classmethod
-    def any_rule_applies(cls, checkin, checkout, item):
+    def any_rule_applies(cls, checkin, checkout, rule, date):
+        """Whether a rule forbids a stay on one of its nights.
+
+        The night has to be given apart from the rule: a rule covers a range
+        now, and three of these clauses weigh the night against the arrival
+        and the departure of the stay.
+        """
         if isinstance(checkin, str):
             checkin = datetime.datetime.strptime(
                 checkin, DEFAULT_SERVER_DATE_FORMAT
@@ -65,41 +119,15 @@ class PmsAvailabilityPlan(models.Model):
         reservation_len = (checkout - checkin).days
         return any(
             [
-                (0 < item.max_stay < reservation_len and item.date != checkout),
-                (0 < item.min_stay > reservation_len and item.date != checkout),
-                (0 < item.max_stay_arrival < reservation_len and checkin == item.date),
-                (0 < item.min_stay_arrival > reservation_len and checkin == item.date),
-                (item.closed and item.date != checkout),
-                (item.closed_arrival and checkin == item.date),
-                (item.closed_departure and checkout == item.date),
-                ((item.quota == 0 or item.max_avail == 0) and item.date != checkout),
+                (0 < rule.max_stay < reservation_len and date != checkout),
+                (0 < rule.min_stay > reservation_len and date != checkout),
+                (0 < rule.max_stay_arrival < reservation_len and checkin == date),
+                (0 < rule.min_stay_arrival > reservation_len and checkin == date),
+                (rule.closed and date != checkout),
+                (rule.closed_arrival and checkin == date),
+                (rule.closed_departure and checkout == date),
             ]
         )
-
-    @api.model
-    def update_quota(
-        self,
-        pricelist_id,
-        room_type_id,
-        date,
-        pms_property_id,
-    ):
-        if pricelist_id and room_type_id and date:
-            rule = self.env["pms.availability.plan.rule"].search(
-                [
-                    ("availability_plan_id.pms_pricelist_ids", "in", pricelist_id),
-                    ("room_type_id", "=", room_type_id),
-                    ("date", "=", date),
-                    ("pms_property_id", "=", pms_property_id),
-                ]
-            )
-            # applies a rule
-            if rule:
-                rule.ensure_one()
-                if rule and rule.quota != -1 and rule.quota > 0:
-                    rule.quota -= 1
-                    return True
-        return False
 
     # Action methods
     def open_massive_changes_wizard(self):
