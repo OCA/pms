@@ -761,8 +761,11 @@ class PmsReservation(models.Model):
         for reservation in self:
             if reservation.board_service_manual:
                 continue
-            allowed = reservation.allowed_board_service_ids
-            if reservation.board_service_id in allowed:
+            # A reservation being edited (onchange, new()) holds new versions
+            # of the board services it offers: compare the records they come
+            # from.
+            allowed = reservation.allowed_board_service_ids._origin
+            if reservation.board_service_id._origin in allowed:
                 continue
             default = reservation.pricelist_id.default_board_service_id
             reservation.board_service_id = default if default in allowed else False

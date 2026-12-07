@@ -155,6 +155,29 @@ class TestBoardService(TestPms):
         )
         self.assertIn(adult_service, reservation.service_ids)
 
+    def test_reservation_being_edited_takes_the_default_board_service(self):
+        """
+        A reservation being edited (onchange) takes the default board service
+        of its pricelist, as a created one does.
+        """
+        # ARRANGE
+        self.pricelist1.default_board_service_id = self.breakfast
+        # ACT
+        reservation = self.env["pms.reservation"].new(
+            {
+                "checkin": self.checkin,
+                "checkout": self.checkout,
+                "room_type_id": self.room_type.id,
+                "pms_property_id": self.pms_property1.id,
+                "partner_id": self.partner.id,
+                "pricelist_id": self.pricelist1.id,
+                "sale_channel_origin_id": self.sale_channel.id,
+                "adults": 2,
+            }
+        )
+        # ASSERT
+        self.assertEqual(reservation.board_service_id._origin, self.breakfast)
+
     def test_room_only_never_consumes_anything(self):
         """
         Room Only exists to sell rooms without board service: it never adds a
