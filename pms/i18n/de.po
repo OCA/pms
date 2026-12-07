@@ -184,6 +184,13 @@ msgstr "%(product_name)s Limit überschritten für %(date)s"
 
 #. module: pms
 #. odoo-python
+#: code:addons/pms/models/product_pricelist.py:0
+#, python-format
+msgid "%s doesn't sell Room Only, so it needs a default board service"
+msgstr ""
+
+#. module: pms
+#. odoo-python
 #: code:addons/pms/models/pms_reservation_line.py:0
 #, python-format
 msgid "%s: No room type available"
@@ -1887,6 +1894,15 @@ msgstr ""
 
 #. module: pms
 #. odoo-python
+#: code:addons/pms/models/product_template.py:0
+#, python-format
+msgid ""
+"A board service can only have the attribute %s, otherwise a reservation "
+"can't tell which variant a guest consumes"
+msgstr ""
+
+#. module: pms
+#. odoo-python
 #: code:addons/pms/models/pms_reservation.py:0
 #, python-format
 msgid "A closure reason is mandatory when reservation type is 'out of service'"
@@ -1944,6 +1960,11 @@ msgstr ""
 #: code:addons/pms/models/pms_room_type.py:0
 #, python-format
 msgid "A percentage variation must be greater than -100%."
+msgstr ""
+
+#. module: pms
+#: model:ir.model.constraint,message:pms.constraint_pms_pricelist_occupancy_pricelist_room_type_uniq
+msgid "A room type can only have one occupancy configuration per pricelist."
 msgstr ""
 
 #. module: pms
@@ -2009,6 +2030,11 @@ msgid "AEAT Identification type"
 msgstr "AEAT Identifikationsart"
 
 #. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.product_pricelist_view_form
+msgid "Above the default occupancy"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_property__user_ids
 msgid "Accepted Users"
 msgstr "Zulässige Benutzer"
@@ -2053,11 +2079,8 @@ msgstr "Aktion erforderlich"
 #: model:ir.model.fields,field_description:pms.field_pms_amenity__active
 #: model:ir.model.fields,field_description:pms.field_pms_amenity_type__active
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan__active
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__active
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__active
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type__active
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__active
 #: model:ir.model.fields,field_description:pms.field_pms_cancelation_rule__active
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__active
 #: model:ir.model.fields,field_description:pms.field_pms_property__active
 #: model:ir.model.fields,field_description:pms.field_pms_room__active
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__active
@@ -2210,20 +2233,24 @@ msgid "Administrative Manager"
 msgstr "Verwaltungsleiter"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__adults
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__adults
+#: model:product.attribute.value,name:pms.product_attribute_value_board_guest_adult
+msgid "Adult"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__adults
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__adults
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__adults
+#: model:ir.model.fields.selection,name:pms.selection__pms_service__board_guest_type__adults
+#: model:ir.model.fields.selection,name:pms.selection__product_product__board_guest_type__adults
 msgid "Adults"
 msgstr "Erwachsene"
 
 #. module: pms
-#. odoo-python
-#: code:addons/pms/models/pms_board_service_line.py:0
-#: code:addons/pms/models/pms_board_service_room_type_line.py:0
-#, python-format
-msgid "Adults or Children must be checked"
-msgstr "Erwachsene oder Kinder muss gewählt werden"
+#: model:ir.model.fields.selection,name:pms.selection__pms_service__board_guest_type__all
+#: model:ir.model.fields.selection,name:pms.selection__product_product__board_guest_type__all
+msgid "Adults and children"
+msgstr ""
 
 #. module: pms
 #: model:ir.actions.act_window,name:pms.action_advanced_filters_wizard
@@ -2261,8 +2288,12 @@ msgstr "Agenturen"
 #: model:ir.model.fields,field_description:pms.field_pms_booking_duplicate__agency_id
 #: model:ir.model.fields,field_description:pms.field_pms_booking_engine__agency_id
 #: model:ir.model.fields,field_description:pms.field_pms_folio__agency_id
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__agency_id
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__agency_id
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__agency_id
+#: model:ir.model.fields.selection,name:pms.selection__pms_inventory_massive_changes_wizard__level__agency
 #: model_terms:ir.ui.view,arch_db:pms.pms_folio_view_search
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_search
 #: model_terms:ir.ui.view,arch_db:pms.res_partner_view_form
 msgid "Agency"
@@ -2312,6 +2343,12 @@ msgstr ""
 "diese Sprache übersetzt."
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__allowed_board_service_ids
+#: model:ir.model.fields,field_description:pms.field_pms_reservation__allowed_board_service_ids
+msgid "Allowed Board Services"
+msgstr ""
+
+#. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.res_users_view_form
 msgid "Allowed Properties"
 msgstr "Erlaubte Immobilien"
@@ -2349,16 +2386,6 @@ msgid "Allowed Services"
 msgstr "Erlaubte Dienste"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_product_pricelist_item__allowed_board_service_product_ids
-msgid "Allowed board service products"
-msgstr "Erlaubte Pauschal-Dienst-Produkte"
-
-#. module: pms
-#: model:ir.model.fields,field_description:pms.field_product_pricelist_item__allowed_board_service_room_type_ids
-msgid "Allowed board service room types"
-msgstr "Erlaubte Zimmertypen für die Verpflegung"
-
-#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__allowed_cancel
 msgid "Allowed cancel"
 msgstr "Erlaubt stornieren"
@@ -2382,20 +2409,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__allowed_pricelist_ids
 msgid "Allowed pricelists"
 msgstr "Erlaubte Preislisten"
-
-#. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__allowed_board_services
-msgid "Allowed services"
-msgstr "Erlaubte Dienstleistungen"
-
-#. module: pms
-#. odoo-python
-#: code:addons/pms/models/pms_board_service.py:0
-#, python-format
-msgid "Already exists another Board Service with the same code and properties"
-msgstr ""
-"Es ist bereits ein anderer Board-Dienst mit demselben Code und denselben "
-"Eigenschaften vorhanden"
 
 #. module: pms
 #. odoo-python
@@ -2489,10 +2502,6 @@ msgid "Amenity Types"
 msgstr "Ausstattungs-/Leistungstypen"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__amount
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__amount
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type__amount
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__amount
 #: model:ir.model.fields,field_description:pms.field_wizard_payment_folio__amount
 msgid "Amount"
 msgstr "Betrag"
@@ -2521,6 +2530,20 @@ msgstr "In Rechnung zu stellender Betrag"
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_form
 msgid "Amounts"
 msgstr "Beträge"
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/models/pms_availability_plan.py:0
+#, python-format
+msgid "An availability plan cannot inherit from itself."
+msgstr ""
+
+#. module: pms
+#: model:ir.model.constraint,message:pms.constraint_pms_inventory_rule_scope_exclusive
+msgid ""
+"An inventory rule cannot be limited to a sale channel and to an agency at "
+"the same time!"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_folio__analytic_account_id
@@ -2669,6 +2692,11 @@ msgid "Apply Until Night"
 msgstr "Bis zur Nacht anwenden"
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__apply_on_all_week
+msgid "Apply all week"
+msgstr ""
+
+#. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.massive_changes_wizard
 msgid "Apply and close"
 msgstr "Anwenden und schließen"
@@ -2677,11 +2705,6 @@ msgstr "Anwenden und schließen"
 #: model_terms:ir.ui.view,arch_db:pms.massive_changes_wizard
 msgid "Apply and continue"
 msgstr "Übernehmen und Weiter"
-
-#. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type__by_default
-msgid "Apply by Default"
-msgstr "Standardmäßig anwenden"
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__apply_closed
@@ -2699,7 +2722,7 @@ msgid "Apply changes to Closed Departure"
 msgstr "Änderungen auf Geschlossene Abreise anwenden"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__apply_max_avail
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__apply_max_avail
 msgid "Apply changes to Max. Avail."
 msgstr "Änderungen an Max. Verf."
 
@@ -2724,26 +2747,11 @@ msgid "Apply changes to Min. Stay Arrival"
 msgstr "Änderungen auf Min. Aufenthalt Ankunft anwenden"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__apply_quota
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__apply_quota
 msgid "Apply changes to Quota"
 msgstr "Änderungen an der Quote anwenden"
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_line__adults
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type_line__adults
-msgid "Apply service to adults"
-msgstr "Service für Erwachsene anwenden"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_line__children
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type_line__children
-msgid "Apply service to children"
-msgstr "Dienst für Kindern anwenden"
-
-#. module: pms
-#: model_terms:ir.ui.view,arch_db:pms.pms_board_service_form
-#: model_terms:ir.ui.view,arch_db:pms.pms_board_service_room_type_form
-#: model_terms:ir.ui.view,arch_db:pms.pms_board_service_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_room_closure_reason_view_form
 #: model_terms:ir.ui.view,arch_db:pms.pms_room_closure_reason_view_search
 msgid "Archived"
@@ -2880,21 +2888,12 @@ msgid "Automatic No Show Reservation"
 msgstr "Automatische No-Show-Reservierung"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__avail_id
-msgid "Avail record"
-msgstr "Verfügbarer Datensatz"
-
-#. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_availability__avail_rule_ids
-msgid "Avail record rules"
-msgstr "Verfügbare Datensatzregeln"
-
-#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_line__avail_id
 msgid "Availability Day"
 msgstr "Verfügbarkeit Tag"
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__availability_plan_id
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__availability_plan_id
 #: model:ir.model.fields,field_description:pms.field_product_pricelist__availability_plan_id
 #: model:ir.model.fields.selection,name:pms.selection__pms_massive_changes_wizard__massive_changes_on__availability_plan
@@ -2939,6 +2938,11 @@ msgstr "Verfügbarkeit Ergebnisse"
 #: model_terms:ir.ui.view,arch_db:pms.availability_view_form
 msgid "Availability Rules"
 msgstr "Verfügbarkeitsregeln"
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_availability_plan_board_rule__availability_plan_id
+msgid "Availability plan whose pricelists the rule applies to"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_product_pricelist__pms_sale_channel_ids
@@ -3053,6 +3057,11 @@ msgid "Barcode is valid EAN"
 msgstr "Barcode ist gültig EAN"
 
 #. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.product_pricelist_view_form
+msgid "Below the default occupancy"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_folio_advance_payment_inv__bill_rooms
 #: model:ir.model.fields,help:pms.field_folio_advance_payment_inv__bill_rooms
 msgid "Bill Rooms"
@@ -3122,122 +3131,84 @@ msgid "Blocked reservations can't be modified"
 msgstr "Gesperrte Reservierungen können nicht geändert werden"
 
 #. module: pms
-#: model:ir.actions.act_window,name:pms.action_pms_board_service_room_type_view
 #: model:ir.model.fields,field_description:pms.field_folio_sale_line__is_board_service
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__pms_board_service_id
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type__pms_board_service_id
-#: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__board_service_room_id
-#: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__board_service
-#: model:ir.model.fields,field_description:pms.field_pms_reservation__board_service_room_id
-#: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__board_service_room_id
-#: model:ir.model.fields,field_description:pms.field_product_pricelist_item__board_service_room_type_id
-#: model_terms:ir.ui.view,arch_db:pms.pms_board_service_view_search
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__board_service_id
+#: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__board_service_id
+#: model:ir.model.fields,field_description:pms.field_pms_reservation__board_service_id
+#: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__board_service_id
 #: model_terms:ir.ui.view,arch_db:pms.pms_folio_view_form
 #: model_terms:ir.ui.view,arch_db:pms.pms_service_line_report_view_tree
 msgid "Board Service"
 msgstr "Verpflegung"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__default_code
-msgid "Board Service Code"
-msgstr "Verpflegung Code"
+#: model:ir.model.fields,field_description:pms.field_pms_room_type__board_guest_type
+#: model:ir.model.fields,field_description:pms.field_pms_service__board_guest_type
+#: model:ir.model.fields,field_description:pms.field_product_product__board_guest_type
+msgid "Board Service Guests"
+msgstr ""
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_service__board_service_line_id
-#: model_terms:ir.ui.view,arch_db:pms.pms_board_service_form
-#: model_terms:ir.ui.view,arch_db:pms.pms_board_service_room_type_form
-msgid "Board Service Line"
-msgstr "Verpflegungszeile"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_service__board_service_line_id
-msgid "Board Service Line in which this service is included"
-msgstr "Verpflegungszeile, in der dieser Dienst enthalten ist"
-
-#. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__board_service_line_ids
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type__board_service_line_ids
-msgid "Board Service Lines"
-msgstr "Verpflegungszeilen"
-
-#. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_reservation__board_service_room_manual
+#: model:ir.model.fields,field_description:pms.field_pms_reservation__board_service_manual
 msgid "Board Service Manually Set"
 msgstr ""
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__name
-#: model:ir.model.fields,help:pms.field_pms_board_service__name
-msgid "Board Service Name"
-msgstr "Verpflegung Name"
-
-#. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_room_type__board_price
-#: model:ir.model.fields,field_description:pms.field_product_product__board_price
-msgid "Board Service Price"
-msgstr "Verpflegung Preis"
-
-#. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__pms_board_service_room_type_id
-msgid "Board Service Room"
-msgstr "Verpflegung Zimmer"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type_line__pms_board_service_room_type_id
-msgid "Board Service Room Type in which this line is included"
-msgstr "Verpflegung Zimmer Typ, in dem diese Zeile enthalten ist"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type__pms_board_service_id
-msgid "Board Service corresponding to this Board Service Room Type"
-msgstr "Verpflegung, die diesem Verpflegung-Raumtyp entspricht"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_line__pms_board_service_id
-msgid "Board Service in which this line is included"
-msgstr "Verpflegung, in der diese Zeile enthalten ist"
-
-#. module: pms
-#: model:ir.model,name:pms.model_pms_board_service_room_type
-msgid "Board Service included in Room"
-msgstr "Verpflegung im Zimmer inbegriffen"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_room_type__board_service_room_type_ids
-msgid "Board Service included in room type"
-msgstr "Verpflegungsleistung im Zimmertyp enthalten"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_folio_availability_wizard__board_service_room_id
-#: model:ir.model.fields,help:pms.field_pms_reservation__board_service_room_id
-#: model:ir.model.fields,help:pms.field_pms_reservation_duplicate__board_service_room_id
-msgid "Board Service included in the room"
-msgstr "Verpflegung im Zimmer inbegriffen"
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan__board_rule_ids
+#: model_terms:ir.ui.view,arch_db:pms.availability_view_form
+msgid "Board Service Rules"
+msgstr ""
 
 #. module: pms
 #: model:ir.actions.act_window,name:pms.open_pms_board_service_form_tree
-#: model:ir.model,name:pms.model_pms_board_service
-#: model:ir.model.fields,field_description:pms.field_pms_room_type__board_service_room_type_ids
-#: model:ir.model.fields.selection,name:pms.selection__pms_massive_changes_wizard__apply_pricelists_on__board_services
+#: model:ir.model.fields,field_description:pms.field_product_pricelist__board_service_ids
 #: model:ir.ui.menu,name:pms.menu_open_pms_board_service_form_tree
-#: model_terms:ir.ui.view,arch_db:pms.pms_room_type_view_form
 #: model_terms:ir.ui.view,arch_db:pms.pms_service_line_view_search
+#: model_terms:ir.ui.view,arch_db:pms.product_pricelist_view_form
 msgid "Board Services"
 msgstr "Verpflegungen"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__pms_board_service_room_type_ids
-msgid "Board Services Room Type"
-msgstr "Verpflegungen Zimmertyp"
+#: model:ir.model,name:pms.model_pms_availability_plan_board_rule
+msgid "Board service closing in an availability plan"
+msgstr ""
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service__pms_board_service_room_type_ids
-msgid ""
-"Board Services Room Type corresponding to this Board Service,One board "
-"service for several room types"
+#: model:ir.model.fields,help:pms.field_pms_folio_availability_wizard__board_service_id
+#: model:ir.model.fields,help:pms.field_pms_reservation__board_service_id
+#: model:ir.model.fields,help:pms.field_pms_reservation_duplicate__board_service_id
+msgid "Board service included in the room. If not set, Room Only"
 msgstr ""
-"Verpflegungen Zimmertyp, der dieser Verpflegung entspricht, Eine Verpflegung "
-"für mehrere Zimmertypen"
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_product_pricelist__default_board_service_id
+msgid ""
+"Board service of the reservations of this pricelist unless another one is "
+"chosen. If not set, Room Only"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_availability_plan_board_rule__board_service_id
+msgid "Board service the rule closes or opens"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_availability_plan__board_rule_ids
+msgid "Board services closed on some dates in the pricelists of the plan"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_product_pricelist__board_service_ids
+msgid ""
+"Board services sold with this pricelist. Without Room Only, every "
+"reservation must include one of them"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_folio_availability_wizard__allowed_board_service_ids
+#: model:ir.model.fields,help:pms.field_pms_reservation__allowed_board_service_ids
+msgid "Board services the pricelist sells for the stay"
+msgstr ""
 
 #. module: pms
 #: model:ir.ui.menu,name:pms.menu_pms_booking_engine
@@ -3255,7 +3226,7 @@ msgid "Bounce"
 msgstr "Hüpfen"
 
 #. module: pms
-#: model:pms.board.service,name:pms.pms_board_service_breakfast
+#: model:product.template,name:pms.pms_board_service_breakfast
 msgid "BreakFast"
 msgstr "Frühstück"
 
@@ -3263,6 +3234,11 @@ msgstr "Frühstück"
 #: model:product.template,name:pms.pms_service_breakfast_buffet_product_template
 msgid "Breakfast Buffet"
 msgstr "Frühstücksbuffet"
+
+#. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
+msgid "By Agency"
+msgstr ""
 
 #. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.pms_service_line_view_search
@@ -3273,6 +3249,11 @@ msgstr "Nach Tag"
 #: model_terms:ir.ui.view,arch_db:pms.pms_service_line_view_search
 msgid "By Month"
 msgstr "Nach Monat"
+
+#. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
+msgid "By Sale Channel"
+msgstr ""
 
 #. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.pms_service_line_view_search
@@ -3314,6 +3295,7 @@ msgstr "Kann verkauft werden"
 #: model_terms:ir.ui.view,arch_db:pms.booking_duplicate
 #: model_terms:ir.ui.view,arch_db:pms.booking_engine
 #: model_terms:ir.ui.view,arch_db:pms.massive_changes_wizard
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_massive_changes_wizard
 #: model_terms:ir.ui.view,arch_db:pms.reservation_wizard
 #: model_terms:ir.ui.view,arch_db:pms.several_partners_wizard
 #: model_terms:ir.ui.view,arch_db:pms.view_folio_advance_payment_inv
@@ -3481,6 +3463,13 @@ msgstr "Ändere Menge des Diensts pro Tag"
 #: model:ir.model.fields,field_description:pms.field_pms_property__channel_ids
 msgid "Channels"
 msgstr "Kanäle"
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_pricelist_occupancy__increase_value
+msgid ""
+"Charged for each guest above the default occupancy of the room type. Zero to "
+"charge the same price no matter how many they are"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__check_adults
@@ -3763,6 +3752,11 @@ msgid "Checkout date"
 msgstr "Check-Out Datum"
 
 #. module: pms
+#: model:product.attribute.value,name:pms.product_attribute_value_board_guest_child
+msgid "Child"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_availability__child_avail_ids
 msgid "Child Avails"
 msgstr "Untergeordnete Verfügbarkeiten"
@@ -3788,9 +3782,9 @@ msgid "Child rooms of the room"
 msgstr "Untergeordnete Zimmer des Zimmers"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__children
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__children
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__children
+#: model:ir.model.fields.selection,name:pms.selection__pms_service__board_guest_type__children
+#: model:ir.model.fields.selection,name:pms.selection__product_product__board_guest_type__children
 msgid "Children"
 msgstr "Kinder"
 
@@ -3804,6 +3798,20 @@ msgstr ""
 msgid "Choose a customer if you want to add it to the reservation"
 msgstr ""
 "Wählen Sie einen Kunden aus, wenn Sie ihn zur Reservierung hinzufügen möchten"
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/wizards/wizard_massive_inventory_changes.py:0
+#, python-format
+msgid "Choose the agency to limit the rules to"
+msgstr ""
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/wizards/wizard_massive_inventory_changes.py:0
+#, python-format
+msgid "Choose the sale channel to limit the rules to"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_checkin_partner__city
@@ -3831,8 +3839,10 @@ msgid "Class to which the room type belongs"
 msgstr "Klasse, zu welcher der Raumtyp gehört"
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__closed
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__closed
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__closed
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
 msgid "Closed"
 msgstr "Geschlossen"
 
@@ -3899,6 +3909,11 @@ msgstr "Kommentare über den Kunden"
 #: model:ir.model.fields,field_description:pms.field_pms_property__commercial_partner_id
 msgid "Commercial Entity"
 msgstr "Gewerbliche Einheit"
+
+#. module: pms
+#: model:ir.model,name:pms.model_pms_inventory_rule
+msgid "Commercial inventory rule by date range"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_folio__commission
@@ -4072,6 +4087,13 @@ msgid "Connectivity"
 msgstr "Konnektivität"
 
 #. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_massive_changes_wizard
+msgid ""
+"Consecutive days are grouped, so the weekends of a season\n"
+"                        become one rule per weekend, not one per day."
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__consumed_on
 #: model:ir.model.fields,field_description:pms.field_product_product__consumed_on
 #: model:ir.model.fields,field_description:pms.field_product_template__consumed_on
@@ -4184,6 +4206,11 @@ msgid "Create a customer invoice"
 msgstr "Kundenrechnung erstellen"
 
 #. module: pms
+#: model_terms:ir.actions.act_window,help:pms.pms_inventory_rule_action
+msgid "Create an inventory rule"
+msgstr ""
+
+#. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.booking_duplicate
 msgid "Create and Close"
 msgstr "Erstellen und Schließen"
@@ -4233,6 +4260,11 @@ msgstr ""
 "Überblick über die Gespräche mit Ihren Kunden."
 
 #. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_massive_changes_wizard
+msgid "Create rules"
+msgstr ""
+
+#. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.pms_folio_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_search
 msgid "Created By"
@@ -4248,17 +4280,18 @@ msgstr "Erstellt von"
 #: model:ir.model.fields,field_description:pms.field_pms_automated_mails__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_availability__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan__create_uid
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__create_uid
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__create_uid
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__create_uid
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_booking_duplicate__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_booking_engine__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_cancelation_rule__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_checkin_partner__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_folio__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__create_uid
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__create_uid
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__create_uid
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_property__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__create_uid
@@ -4290,17 +4323,18 @@ msgstr "Erstellt von"
 #: model:ir.model.fields,field_description:pms.field_pms_automated_mails__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_availability__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan__create_date
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__create_date
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__create_date
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__create_date
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_booking_duplicate__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_booking_engine__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_cancelation_rule__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_checkin_partner__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_folio__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__create_date
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__create_date
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__create_date
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_property__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__create_date
@@ -4380,6 +4414,11 @@ msgstr "Aktuelle Buchung"
 #: model_terms:ir.ui.view,arch_db:pms.res_users_view_form
 msgid "Current Property"
 msgstr "Aktuelles Eigentum"
+
+#. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
+msgid "Current and future"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_property__partner_id
@@ -4515,7 +4554,6 @@ msgstr "Beim Check-In fehlende Daten"
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_folio_sale_line__date_order
 #: model:ir.model.fields,field_description:pms.field_pms_availability__date
-#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__date
 #: model:ir.model.fields,field_description:pms.field_pms_property__date
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_line__date
 #: model:ir.model.fields,field_description:pms.field_pms_service_line__date
@@ -4551,11 +4589,6 @@ msgstr "Datum und Uhrzeit der Unterschrift"
 #: model:ir.model.fields,help:pms.field_pms_availability__date
 msgid "Date for which availability applies"
 msgstr "Datum, für das die Verfügbarkeit gilt"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_availability_plan_rule__date
-msgid "Date for which availability rule applies"
-msgstr "Datum, für das die Verfügbarkeitsregel gilt"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_booking_duplicate__start_date
@@ -4605,6 +4638,11 @@ msgid "Days To Checkout"
 msgstr "Tage bis zum Check-Out"
 
 #. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_massive_changes_wizard
+msgid "Days of the week"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_cancelation_rule__apply_on_late
 msgid ""
 "Days on which the cancelation rule applies when the reason is late arrival. "
@@ -4625,6 +4663,16 @@ msgstr ""
 "Tage angeben."
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__decrease_value
+msgid "Decrease"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__decrease_mode
+msgid "Decrease Mode"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_folio_advance_payment_inv__deduct_down_payments
 msgid "Deduct Down Payments"
 msgstr "Abzug von Anzahlungen"
@@ -4635,9 +4683,19 @@ msgid "Deduct down payments"
 msgstr "Abzug von Anzahlungen"
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_product_pricelist__default_board_service_id
+msgid "Default Board Service"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__default_max_avail
 msgid "Default Max. Availability"
 msgstr "Standard Max. Verfügbarkeit"
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_room_type__default_occupancy
+msgid "Default Occupancy"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_res_users__pms_property_id
@@ -4881,6 +4939,13 @@ msgid "Discount that be applied in total price"
 msgstr "Rabatt, der auf den Gesamtpreis angewendet wird"
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_pricelist_occupancy__decrease_value
+msgid ""
+"Discounted for each guest below the default occupancy of the room type. Zero "
+"to charge the same price no matter how many they are"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_folio_advance_payment_inv__display_name
 #: model:ir.model.fields,field_description:pms.field_folio_sale_line__display_name
 #: model:ir.model.fields,field_description:pms.field_ir_pms_property__display_name
@@ -4890,18 +4955,18 @@ msgstr "Rabatt, der auf den Gesamtpreis angewendet wird"
 #: model:ir.model.fields,field_description:pms.field_pms_automated_mails__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_availability__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan__display_name
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__display_name
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__display_name
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__display_name
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type__display_name
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_booking_duplicate__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_booking_engine__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_cancelation_rule__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_checkin_partner__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_folio__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__display_name
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__display_name
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__display_name
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_property__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__display_name
@@ -5381,12 +5446,25 @@ msgid "First name"
 msgstr "Vorname"
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_availability_plan_board_rule__date_from
+msgid "First night the rule applies to"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_availability_plan_rule__date_from
+#: model:ir.model.fields,help:pms.field_pms_inventory_rule__date_from
+msgid "First night the rule applies to, included"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_folio__fiscal_position_id
 #: model:ir.model.fields,field_description:pms.field_pms_property__property_account_position_id
 msgid "Fiscal Position"
 msgstr "Steuerzuordnung"
 
 #. module: pms
+#: model:ir.model.fields.selection,name:pms.selection__pms_pricelist_occupancy__decrease_mode__amount
+#: model:ir.model.fields.selection,name:pms.selection__pms_pricelist_occupancy__increase_mode__amount
 #: model:ir.model.fields.selection,name:pms.selection__pms_room_type__price_derivation_type__amount
 msgid "Fixed amount"
 msgstr ""
@@ -5751,6 +5829,15 @@ msgid "Friday"
 msgstr "Freitag"
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__apply_on_friday
+msgid "Fridays"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__date_from
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__date_from
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__date_from
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__date_from
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__start_date
 msgid "From"
 msgstr "Von"
@@ -5764,7 +5851,7 @@ msgid "From:"
 msgstr "Von:"
 
 #. module: pms
-#: model:pms.board.service,name:pms.pms_board_service_full_board
+#: model:product.template,name:pms.pms_board_service_full_board
 msgid "Full Board"
 msgstr "Vollpension"
 
@@ -5794,6 +5881,12 @@ msgid "Gender"
 msgstr "Geschlecht"
 
 #. module: pms
+#: model:ir.model.fields.selection,name:pms.selection__pms_inventory_massive_changes_wizard__level__general
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
+msgid "General"
+msgstr ""
+
+#. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.pms_folio_view_form
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_form
 msgid "General Info"
@@ -5815,12 +5908,6 @@ msgid "Generate a Payment Link"
 msgstr "Erzeugen eines Zahlungslinks"
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_availability_plan_rule__quota
-#: model:ir.model.fields,help:pms.field_pms_massive_changes_wizard__quota
-msgid "Generic Quota assigned."
-msgstr "Generische Quote zugewiesen."
-
-#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_property__partner_latitude
 #: model:ir.model.fields,field_description:pms.field_pms_room__partner_latitude
 msgid "Geo Latitude"
@@ -5838,12 +5925,6 @@ msgstr "Geo-Längengrad"
 #: model_terms:ir.ui.view,arch_db:pms.pms_checkin_partner_view_tree
 msgid "Get in"
 msgstr "Erhalten"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_room_type__board_price
-#: model:ir.model.fields,help:pms.field_product_product__board_price
-msgid "Get price on board service"
-msgstr "Preis für Verpflegung erhalten"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_reservation_line__price_day_total
@@ -5870,6 +5951,7 @@ msgstr "Erdgeschoss"
 #: model_terms:ir.ui.view,arch_db:pms.pms_checkin_partner_view_folio_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_checkin_partner_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_folio_view_search
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_service_line_view_search
 msgid "Group By"
@@ -5882,6 +5964,7 @@ msgid "Group By..."
 msgstr "Gruppieren nach..."
 
 #. module: pms
+#: model:product.attribute,name:pms.product_attribute_board_guest
 #: model_terms:ir.ui.view,arch_db:pms.pms_folio_view_form
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_form
 msgid "Guest"
@@ -5891,6 +5974,19 @@ msgstr "Gast"
 #: model:ir.model.fields,help:pms.field_pms_reservation__partner_requests
 msgid "Guest requests"
 msgstr "Gästeanfragen"
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_service__board_guest_type
+msgid "Guests of the reservation the board service is counted by"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_room_type__board_guest_type
+#: model:ir.model.fields,help:pms.field_product_product__board_guest_type
+msgid ""
+"Guests that consume this variant of a board service, given by its value of "
+"the Guest attribute"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_reservation__checkin_partner_ids
@@ -5914,7 +6010,7 @@ msgid "Hair Dryer"
 msgstr "Haartrockner"
 
 #. module: pms
-#: model:pms.board.service,name:pms.pms_board_service_half_board
+#: model:product.template,name:pms.pms_board_service_half_board
 msgid "Half Board"
 msgstr "Halbpension"
 
@@ -5999,6 +6095,23 @@ msgid "Hosts"
 msgstr "Gast"
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_product_pricelist__occupancy_ids
+msgid ""
+"How the price of each room type changes with the number of adults staying in "
+"it"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_pricelist_occupancy__increase_mode
+msgid "How to charge each guest above the default occupancy"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_pricelist_occupancy__decrease_mode
+msgid "How to discount each guest below the default occupancy"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_folio_advance_payment_inv__id
 #: model:ir.model.fields,field_description:pms.field_folio_sale_line__id
 #: model:ir.model.fields,field_description:pms.field_ir_pms_property__id
@@ -6008,18 +6121,18 @@ msgstr "Gast"
 #: model:ir.model.fields,field_description:pms.field_pms_automated_mails__id
 #: model:ir.model.fields,field_description:pms.field_pms_availability__id
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan__id
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__id
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__id
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__id
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__id
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type__id
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__id
 #: model:ir.model.fields,field_description:pms.field_pms_booking_duplicate__id
 #: model:ir.model.fields,field_description:pms.field_pms_booking_engine__id
 #: model:ir.model.fields,field_description:pms.field_pms_cancelation_rule__id
 #: model:ir.model.fields,field_description:pms.field_pms_checkin_partner__id
 #: model:ir.model.fields,field_description:pms.field_pms_folio__id
 #: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__id
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__id
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__id
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__id
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__id
 #: model:ir.model.fields,field_description:pms.field_pms_property__id
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__id
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__id
@@ -6121,6 +6234,16 @@ msgstr ""
 "Ist dies nicht der Fall, wird die Standardmenge des Produkt/Tag verwendet"
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_inventory_rule__agency_id
+msgid "If set, the rule only limits sales through this agency"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_inventory_rule__sale_channel_id
+msgid "If set, the rule only limits sales through this channel"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_property__team_id
 msgid ""
 "If set, this Sales Team will be used for sales and assignments related to "
@@ -6164,6 +6287,13 @@ msgstr ""
 "ausblenden, ohne ihn zu entfernen."
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_inventory_rule__active
+msgid ""
+"If unchecked, it will allow you to hide the inventory rule without removing "
+"it."
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type__active
 msgid ""
 "If unchecked, it will allow you to hide the product without removing it."
@@ -6178,18 +6308,12 @@ msgstr ""
 "Wenn diese Option nicht markiert ist, können Sie den Raumtyp ausblenden"
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type__active
+#: model:ir.model.fields,help:pms.field_pms_room_type__board_show_detail_report
+#: model:ir.model.fields,help:pms.field_product_product__board_show_detail_report
+#: model:ir.model.fields,help:pms.field_product_template__board_show_detail_report
 msgid ""
-"If unchecked, this board service room type assignment will be archived and "
-"hidden from selections without affecting historical reservations that "
-"reference it."
-msgstr ""
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service__active
-msgid ""
-"If unchecked, this board service will be archived and hidden from selections "
-"without affecting historical records that reference it."
+"If unchecked, the folio report adds the board service to the price of the "
+"room instead of showing it on its own lines"
 msgstr ""
 
 #. module: pms
@@ -6290,6 +6414,16 @@ msgstr "Eingehend"
 #: model:ir.model.fields.selection,name:pms.selection__pms_checkin_partner__state__draft
 msgid "Incomplete data"
 msgstr "Unvollständige Daten"
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__increase_value
+msgid "Increase"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__increase_mode
+msgid "Increase Mode"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_reservation__overbooking
@@ -6438,15 +6572,20 @@ msgid "Indicates if the service line is part of a board service"
 msgstr "Zeigt an, ob die Serviceleitung Teil einer Verpflegung ist"
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type__by_default
-msgid "Indicates if this board service is applied by default in the room type"
-msgstr "Gibt an, ob diese Verpflegung standardmäßig im Raumtyp angewendet wird"
-
-#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room__address_is_independent
 msgid "Indicates that the address of the room is independent of the property"
 msgstr ""
 "Zeigt an, dass die Adresse des Zimmers unabhängig von der Immobilie ist"
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_room_type__is_board_service
+#: model:ir.model.fields,help:pms.field_product_product__is_board_service
+#: model:ir.model.fields,help:pms.field_product_template__is_board_service
+msgid ""
+"Indicates that the product is a board service (breakfast, half board...) "
+"that pricelists sell and reservations include. With the Guest attribute, "
+"adults and children consume their own variant"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type__per_day
@@ -6526,20 +6665,19 @@ msgid "Information"
 msgstr "Information"
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan__child_ids
+msgid "Inherited By"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan__parent_id
+msgid "Inherits From"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_ir_pms_property__value_integer
 msgid "Integer Field Value"
 msgstr "Ganzzahliger Feldwert"
-
-#. module: pms
-#. odoo-python
-#: code:addons/pms/models/pms_board_service.py:0
-#, python-format
-msgid ""
-"Integrity error: There's multiple board services with the same code %s and "
-"properties"
-msgstr ""
-"Integritätsfehler: Es gibt mehrere Verpflegungen mit demselben Code %s und "
-"denselben Eigenschaften"
 
 #. module: pms
 #. odoo-python
@@ -6684,14 +6822,44 @@ msgstr ""
 "Ungültiges Token gefunden! Tokenpartner %(token_partner)s != %(partner)s"
 
 #. module: pms
+#: model:ir.actions.act_window,name:pms.pms_inventory_rule_action
+#: model:ir.ui.menu,name:pms.pms_inventory_rule_menu
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_massive_changes_wizard
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_form
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_timeline
+#: model_terms:ir.ui.view,arch_db:pms.pms_property_views_form
+#: model_terms:ir.ui.view,arch_db:pms.pms_room_type_view_form
+msgid "Inventory"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__property_stock_inventory
 msgid "Inventory Location"
 msgstr "Standort des Inventars"
 
 #. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_form
+msgid "Inventory Rule"
+msgstr ""
+
+#. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
+msgid "Inventory Rules"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__valuation
 msgid "Inventory Valuation"
 msgstr "Bestandsbewertung"
+
+#. module: pms
+#: model_terms:ir.actions.act_window,help:pms.pms_inventory_rule_action
+msgid ""
+"Inventory rules limit how many rooms of a type the property puts on\n"
+"                sale, either in general, through a sale channel or through "
+"an\n"
+"                agency. They do not depend on the rate."
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_property__invoice_warn
@@ -6888,6 +7056,13 @@ msgstr "Ist ein Mehrbettzimmer/Bettenlager"
 #: model:ir.model.fields,field_description:pms.field_product_template__is_crib
 msgid "Is a baby crib"
 msgstr "Ist ein Babybettchen"
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_room_type__is_board_service
+#: model:ir.model.fields,field_description:pms.field_product_product__is_board_service
+#: model:ir.model.fields,field_description:pms.field_product_template__is_board_service
+msgid "Is a board service"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__has_configurable_attributes
@@ -7150,18 +7325,18 @@ msgstr "Letzte Folio Check-Out"
 #: model:ir.model.fields,field_description:pms.field_pms_automated_mails____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_availability____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan____last_update
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule____last_update
-#: model:ir.model.fields,field_description:pms.field_pms_board_service____last_update
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line____last_update
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type____last_update
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_booking_duplicate____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_booking_engine____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_cancelation_rule____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_checkin_partner____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_folio____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard____last_update
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard____last_update
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard____last_update
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_property____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_reservation____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate____last_update
@@ -7198,17 +7373,18 @@ msgstr "Nachname"
 #: model:ir.model.fields,field_description:pms.field_pms_automated_mails__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_availability__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan__write_uid
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__write_uid
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__write_uid
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__write_uid
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_booking_duplicate__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_booking_engine__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_cancelation_rule__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_checkin_partner__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_folio__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__write_uid
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__write_uid
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__write_uid
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_property__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__write_uid
@@ -7240,17 +7416,18 @@ msgstr "Zuletzt aktualisiert von"
 #: model:ir.model.fields,field_description:pms.field_pms_automated_mails__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_availability__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan__write_date
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__write_date
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__write_date
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__write_date
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_booking_duplicate__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_booking_engine__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_cancelation_rule__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_checkin_partner__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_folio__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__write_date
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__write_date
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__write_date
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_property__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__write_date
@@ -7276,6 +7453,17 @@ msgstr "Zuletzt aktualisiert am"
 #: model:ir.model.fields,field_description:pms.field_pms_property__lastname
 msgid "Last name"
 msgstr "Nachname"
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_availability_plan_board_rule__date_to
+msgid "Last night the rule applies to"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_availability_plan_rule__date_to
+#: model:ir.model.fields,help:pms.field_pms_inventory_rule__date_to
+msgid "Last night the rule applies to, included"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_property__last_time_entries_checked
@@ -7331,6 +7519,17 @@ msgid "Latest Invoices & Payments Matching Date"
 msgstr "Letzte Rechnungen & Zahlungen Abgleich Datum"
 
 #. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_form
+msgid ""
+"Leave both empty for a general rule. A rule cannot be\n"
+"                            limited to a sale channel and to an agency at "
+"the same\n"
+"                            time. The effective limit is the lowest one "
+"across the\n"
+"                            scopes that apply."
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_booking_duplicate__recompute_prices
 msgid ""
 "Leave unchecked if you want to respect\n"
@@ -7350,16 +7549,6 @@ msgstr ""
 #: model:ir.model,name:pms.model_pms_wizard_reservation_lines_split
 msgid "Lines available to split"
 msgstr "Verfügbare Zeilen zum Splitten"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_line__active
-msgid "Lines of an archived board service are archived as well."
-msgstr ""
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type_line__active
-msgid "Lines of an archived board service room type are archived as well."
-msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_reservation__adults
@@ -7480,9 +7669,18 @@ msgstr ""
 "Zahlungsvorschuss nicht erfasst wurde"
 
 #. module: pms
+#. odoo-javascript
+#: code:addons/pms/static/src/views/inventory_rule_list.xml:0
 #: model:ir.ui.menu,name:pms.menu_pms_room_massive_changes_wizard
+#, python-format
 msgid "Massive Changes"
 msgstr "Massen-Änderungen"
+
+#. module: pms
+#: model:ir.actions.act_window,name:pms.action_wizard_massive_inventory_changes
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_massive_changes_wizard
+msgid "Massive Inventory Changes"
+msgstr ""
 
 #. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.availability_view_form
@@ -7508,14 +7706,15 @@ msgid "Max Amount Simplified Invoice"
 msgstr "Maximalbetrag Vereinfachte Rechnung"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__max_avail
-msgid "Max Avail"
-msgstr "Maximal verfügbar"
-
-#. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__max_avail
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__max_avail
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__max_avail
 msgid "Max. Availability"
 msgstr "Max. Verfügbarkeit"
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_room_type__max_occupancy
+msgid "Max. Occupancy"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__max_stay
@@ -7559,6 +7758,12 @@ msgid "Max. Stay can't be less than zero"
 msgstr "Max. Aufenthalt kann nicht kleiner als Null sein"
 
 #. module: pms
+#: model:ir.model.constraint,message:pms.constraint_pms_inventory_rule_max_avail_not_below_no_limit
+msgid ""
+"Max. availability cannot be lower than -1, which already means no limit!"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__tourist_tax_max_age
 #: model:ir.model.fields,field_description:pms.field_product_product__tourist_tax_max_age
 #: model:ir.model.fields,field_description:pms.field_product_template__tourist_tax_max_age
@@ -7571,11 +7776,6 @@ msgid "Maximum amount to create the simplified invoice"
 msgstr "Höchstbetrag für die Erstellung der vereinfachten Rechnung"
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_availability_plan_rule__max_avail
-msgid "Maximum simultaneous availability on own Booking Engine"
-msgstr "Maximale gleichzeitige Verfügbarkeit auf der eigenen Buchungsmaschine"
-
-#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type__default_max_avail
 msgid ""
 "Maximum simultaneous availability on own Booking Engine given no "
@@ -7586,9 +7786,18 @@ msgstr ""
 "maximalen gleichzeitigen Verfügbarkeit."
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_massive_changes_wizard__max_avail
-msgid "Maximum simultaneous availability on own Booking Engine."
-msgstr "Maximale gleichzeitige Verfügbarkeit auf der eigenen Booking Engine."
+#: model:ir.model.fields,help:pms.field_pms_inventory_massive_changes_wizard__max_avail
+msgid ""
+"Maximum simultaneous availability shown within the scope. Use -1 for no "
+"limit and 0 to close the scope."
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_inventory_rule__max_avail
+msgid ""
+"Maximum simultaneous availability shown within this scope. Use -1 for no "
+"limit and 0 to close the scope."
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_availability_plan_rule__max_stay
@@ -7770,6 +7979,11 @@ msgstr "Geänderte Reservierung"
 #: model_terms:ir.ui.view,arch_db:pms.wizard_folio_changes_view_form
 msgid "Monday"
 msgstr "Montag"
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__apply_on_monday
+msgid "Mondays"
+msgstr ""
 
 #. module: pms
 #. odoo-python
@@ -7988,6 +8202,13 @@ msgstr "Für diese Reservierung wurde kein Check-In durchgeführt"
 
 #. module: pms
 #. odoo-python
+#: code:addons/pms/wizards/wizard_massive_inventory_changes.py:0
+#, python-format
+msgid "No day in the period matches the days of the week selected"
+msgstr ""
+
+#. module: pms
+#. odoo-python
 #: code:addons/pms/models/pms_reservation.py:0
 #, python-format
 msgid "No entry has been recorded in this reservation"
@@ -8120,6 +8341,13 @@ msgstr "Anzahl der Reservierungen"
 #: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__rooms_selected_qty
 msgid "Number of Rooms Selected"
 msgstr "Anzahl der ausgewählten Wohneinheiten"
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_folio_availability_wizard__adults
+msgid ""
+"Number of adults staying in each room, which the price is derived from. "
+"Defaults to the occupancy the room type guarantees"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_folio__number_of_cancelled_rooms
@@ -8256,6 +8484,44 @@ msgid "Number of services that were sold"
 msgstr "Anzahl der verkauften Dienstleistungen"
 
 #. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.product_pricelist_view_form
+msgid "Occupancy"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_product_pricelist__occupancy_ids
+msgid "Occupancy Prices"
+msgstr ""
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/models/pms_pricelist_occupancy.py:0
+#, python-format
+msgid "Occupancy increase and decrease can't be negative."
+msgstr ""
+
+#. module: pms
+#: model:ir.model,name:pms.model_pms_pricelist_occupancy
+msgid "Occupancy price modifiers of a pricelist for a room type"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_room_type__default_occupancy
+msgid ""
+"Occupancy the price of this room type is given for. Prices for a different "
+"number of adults are derived from it. Zero to price the room type regardless "
+"of its occupancy"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_room_type__max_occupancy
+msgid ""
+"Occupancy the room type guarantees: the smallest capacity among its rooms, "
+"as any of them can be the one assigned. Zero when the room type has no rooms "
+"yet"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__occupied_room
 msgid "Occupied Room"
 msgstr "Belegte Wohneinheit"
@@ -8313,22 +8579,6 @@ msgid ""
 msgstr ""
 "Es kann nur eine Verfügbarkeit am gleichen Tag für den gleichen "
 "Wohneinheitstyp bestehen!"
-
-#. module: pms
-#: model:ir.model.constraint,message:pms.constraint_pms_availability_plan_rule_room_type_registry_unique
-msgid ""
-"Only can exists one availability rule in the same                          "
-"day for the same room type!"
-msgstr ""
-"Es kann nur eine Verfügbarkeitsregel am gleichen Tag für den gleichen "
-"Wohneinheitstyp bestehen!"
-
-#. module: pms
-#. odoo-python
-#: code:addons/pms/models/pms_board_service_room_type.py:0
-#, python-format
-msgid "Only can set one default board service"
-msgstr "Es kann nur eine Standard-Verpflegung eingestellt werden"
 
 #. module: pms
 #: model:ir.model.fields.selection,name:pms.selection__product_template__consumed_on__checkin
@@ -8895,6 +9145,13 @@ msgid "Pending arrival"
 msgstr "Erwartete Ankunft"
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__summary
+msgid "Per Guest"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields.selection,name:pms.selection__pms_pricelist_occupancy__decrease_mode__percent
+#: model:ir.model.fields.selection,name:pms.selection__pms_pricelist_occupancy__increase_mode__percent
 #: model:ir.model.fields.selection,name:pms.selection__pms_room_type__price_derivation_type__percent
 msgid "Percentage"
 msgstr ""
@@ -8949,9 +9206,11 @@ msgid "Phone"
 msgstr "Telefon"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__plan_avail
-msgid "Plan Avail"
-msgstr "Verfügbarkeitsplan"
+#: model:ir.model.fields,help:pms.field_pms_availability_plan__parent_id
+msgid ""
+"Plan this one falls back to. A night this plan does not configure takes the "
+"rule of its parent, and so on up the chain."
+msgstr ""
 
 #. module: pms
 #. odoo-python
@@ -9092,26 +9351,6 @@ msgid "Price at which the product is sold to customers."
 msgstr "Preis, zu dem das Produkt an Kunden verkauft wird."
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_line__amount
-msgid "Price for this Board Service Line/Product"
-msgstr "Preis für diese Verpflegungszeile/Produkt"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type_line__amount
-msgid "Price for this Board Service Room Type Line/Product"
-msgstr "Preis für diese/s Verpflegungs-Zimmertyp-Zeile/Produkt"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service__amount
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type__amount
-msgid ""
-"Price for this Board Service. It corresponds to the sum of his board service "
-"lines"
-msgstr ""
-"Preis für diese Verpflegung. Er entspricht der Summe seiner "
-"Verpflegungszeilen"
-
-#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__price_per_room
 msgid "Price per room"
 msgstr "Preis pro Wohneinheit"
@@ -9147,6 +9386,7 @@ msgstr "Preis mit Steuern für ein Folio"
 #: model:ir.model.fields,field_description:pms.field_pms_booking_engine__pricelist_id
 #: model:ir.model.fields,field_description:pms.field_pms_cancelation_rule__pricelist_ids
 #: model:ir.model.fields,field_description:pms.field_pms_folio__pricelist_id
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__pricelist_id
 #: model:ir.model.fields,field_description:pms.field_pms_property__property_product_pricelist
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__pricelist_id
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__pricelist_id
@@ -9219,6 +9459,11 @@ msgid "Pricelist that use this rule"
 msgstr "Preislisten, die diese Regel verwenden"
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_pricelist_occupancy__pricelist_id
+msgid "Pricelist these modifiers belong to"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__pricelist_ids
 msgid "Pricelist to apply massive changes"
 msgstr "Preisliste zur Anwendung massiver Änderungen"
@@ -9241,7 +9486,6 @@ msgstr "Im Dienst verwendete Preisliste"
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan__pms_pricelist_ids
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type__pricelist_ids
 #: model:ir.model.fields,field_description:pms.field_pms_sale_channel__product_pricelist_ids
 #: model:ir.ui.menu,name:pms.pricelist_menu
 msgid "Pricelists"
@@ -9268,11 +9512,6 @@ msgid ""
 "Pricelists where the price is derived. Leave it empty to derive it in all of "
 "them"
 msgstr ""
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type__pricelist_ids
-msgid "Pricelists where this Board Service is available"
-msgstr "Preislisten, wo dieser Board Service verfügbar ist"
 
 #. module: pms
 #. odoo-python
@@ -9325,8 +9564,6 @@ msgstr "Datenschutzbestimmung"
 #. module: pms
 #: model:ir.model,name:pms.model_product_template
 #: model:ir.model.fields,field_description:pms.field_folio_sale_line__product_id
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__product_id
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__product_id
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__product_variant_id
 #: model:ir.model.fields,field_description:pms.field_pms_service_line__product_id
 #: model:ir.model.fields,field_description:pms.field_product_pricelist_item__product_id
@@ -9407,17 +9644,6 @@ msgid "Product associated with the item"
 msgstr "Mit der Position verbundenes Produkt"
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_line__product_id
-msgid "Product associated with this board service line"
-msgstr "Produkt, das mit dieser Verpflegungszeile verbunden ist"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type_line__product_id
-msgid "Product associated with this board service room type line"
-msgstr ""
-"Produkt, das mit dieser Zeile des Raumtyps für die Verpflegung verbunden ist"
-
-#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_service__product_id
 msgid "Product associated with this service"
 msgstr "Mit diesem Dienst verbundenes Produkt"
@@ -9460,9 +9686,9 @@ msgstr "Produkte"
 #: model:ir.model.fields,field_description:pms.field_pms_amenity__pms_property_ids
 #: model:ir.model.fields,field_description:pms.field_pms_amenity_type__pms_property_ids
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan__pms_property_ids
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__pms_property_ids
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_line__pms_property_ids
 #: model:ir.model.fields,field_description:pms.field_pms_cancelation_rule__pms_property_ids
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__pms_property_ids
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__pms_property_ids
 #: model:ir.model.fields,field_description:pms.field_pms_property__pms_property_ids
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__pms_property_ids
 #: model:ir.model.fields,field_description:pms.field_pms_room_type_class__pms_property_ids
@@ -9480,6 +9706,11 @@ msgstr "Produkte"
 #: model:ir.ui.menu,name:pms.pms_property_menu
 msgid "Properties"
 msgstr "Unterkünfte"
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_pricelist_occupancy__pms_property_ids
+msgid "Properties of the room type these modifiers apply to"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_account_bank_statement__pms_property_id
@@ -9503,8 +9734,6 @@ msgstr ""
 #: model:ir.model.fields,help:pms.field_pms_amenity__pms_property_ids
 #: model:ir.model.fields,help:pms.field_pms_amenity_type__pms_property_ids
 #: model:ir.model.fields,help:pms.field_pms_availability_plan__pms_property_ids
-#: model:ir.model.fields,help:pms.field_pms_board_service__pms_property_ids
-#: model:ir.model.fields,help:pms.field_pms_board_service_line__pms_property_ids
 #: model:ir.model.fields,help:pms.field_pms_cancelation_rule__pms_property_ids
 #: model:ir.model.fields,help:pms.field_pms_room__pms_property_id
 #: model:ir.model.fields,help:pms.field_pms_room_type__pms_property_ids
@@ -9536,14 +9765,14 @@ msgstr "Unterkünfte mit Zugang zum Element;"
 #: model:ir.model.fields,field_description:pms.field_account_payment__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_folio_sale_line__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_availability__pms_property_id
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__pms_property_id
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type__pms_property_id
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type_line__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_booking_duplicate__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_booking_engine__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_checkin_partner__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_folio__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__pms_property_id
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__pms_property_ids
 #: model:ir.model.fields,field_description:pms.field_pms_property__partner_id
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__pms_property_id
@@ -9554,6 +9783,7 @@ msgstr "Unterkünfte mit Zugang zum Element;"
 #: model:ir.model.fields,field_description:pms.field_pms_team_member__pms_property_id
 #: model_terms:ir.ui.view,arch_db:pms.pms_checkin_partner_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_folio_view_search
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_form
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_room_type_view_search
@@ -9642,6 +9872,16 @@ msgid "Property not allowed on availability day compute"
 msgstr "Unterkunft auf Verfügbarkeitstage berechnen nicht erlaubt"
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_inventory_rule__pms_property_id
+msgid "Property the inventory rule belongs to"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_availability_plan_board_rule__pms_property_id
+msgid "Property the rule applies to"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_availability__pms_property_id
 msgid "Property to which the availability is directed"
 msgstr "Unterkunft, auf die sich die Verfügbarkeit bezieht"
@@ -9677,22 +9917,6 @@ msgstr "Unterkunft mit Zugriff auf das Element"
 #: model:ir.model.fields,help:pms.field_folio_sale_line__pms_property_id
 msgid "Property with access to the element;"
 msgstr "Unterkunft mit Zugang zum Element;"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type_line__pms_property_id
-msgid ""
-"Property with access to the element; if not set, all properties can access"
-msgstr ""
-"Unterkunft mit Zugriff auf das Element; wenn nicht festgelegt, können alle "
-"Unterkünfte auf das Element zugreifen"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type__pms_property_id
-msgid ""
-"Property with access to the element; if not set, all property can access"
-msgstr ""
-"Unterkunft mit Zugriff auf das Element; wenn nicht festgelegt, können alle "
-"Unterkünfte darauf zugreifen"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_reservation__ratio_checkin_data
@@ -9797,8 +10021,8 @@ msgid "Quantity visible in configurator"
 msgstr "Menge im Konfigurator sichtbar"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__quota
-#: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__quota
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__quota
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__quota
 msgid "Quota"
 msgstr "Quote"
 
@@ -9811,6 +10035,11 @@ msgstr ""
 "Quote, das der eigenen Buchungsmaschine zugewiesen wird, wenn keine "
 "Verfügbarkeitsregeln bestehen. Verwenden Sie \"-1\", um keine Quote zu "
 "verwalten."
+
+#. module: pms
+#: model:ir.model.constraint,message:pms.constraint_pms_inventory_rule_quota_not_below_no_limit
+msgid "Quota cannot be lower than -1, which already means no quota!"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields.selection,name:pms.selection__pms_folio__state__draft
@@ -9846,11 +10075,6 @@ msgstr "Bereit zum Check-In"
 #: model:ir.model.fields,field_description:pms.field_pms_availability__real_avail
 msgid "Real Avail"
 msgstr "Real verfügbar"
-
-#. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__real_avail
-msgid "Real availability"
-msgstr "Reale Verfügbarkeit"
 
 #. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.booking_duplicate
@@ -10152,8 +10376,8 @@ msgstr "Reservierungsvorgänge"
 
 #. module: pms
 #: model:ir.model,name:pms.model_pms_availability_plan_rule
-msgid "Reservation rule by day"
-msgstr "Reservierungsregel nach Tag"
+msgid "Reservation rule by date range"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_reservation_duplicate__reference_reservation_id
@@ -10315,6 +10539,41 @@ msgid "Room Name"
 msgstr "Name Wohneinheit"
 
 #. module: pms
+#: model:product.template,name:pms.product_template_board_room_only
+#: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_form
+msgid "Room Only"
+msgstr ""
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/models/product_template.py:0
+#, python-format
+msgid "Room Only can't be deleted"
+msgstr ""
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/models/product_pricelist.py:0
+#, python-format
+msgid ""
+"Room Only can't be the default board service, leave the default empty instead"
+msgstr ""
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/models/product_template.py:0
+#, python-format
+msgid "Room Only can't have variants"
+msgstr ""
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/models/product_template.py:0
+#, python-format
+msgid "Room Only must be a board service"
+msgstr ""
+
+#. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.pms_checkin_partner_kanban_view
 msgid "Room Reservation"
 msgstr "Wohneinheit Reservierung"
@@ -10339,13 +10598,15 @@ msgstr "Wohneinheits-Ziel"
 #: model:ir.model,name:pms.model_pms_room_type
 #: model:ir.model.fields,field_description:pms.field_pms_availability__room_type_id
 #: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__room_type_id
-#: model:ir.model.fields,field_description:pms.field_pms_board_service_room_type__pms_room_type_id
 #: model:ir.model.fields,field_description:pms.field_pms_folio_availability_wizard__room_type_id
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__room_type_id
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__room_type_ids
+#: model:ir.model.fields,field_description:pms.field_pms_pricelist_occupancy__room_type_id
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__room_type_id
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__room_type_id
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__room_type_id
 #: model:ir.model.fields,field_description:pms.field_product_product__room_type_id
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_form
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_room_type_view_search
@@ -10365,11 +10626,6 @@ msgstr "Wohneinheit Typ Ausstattung"
 #: model:ir.ui.menu,name:pms.menu_open_pms_room_type_class_form_tree
 msgid "Room Type Class"
 msgstr "Wohneinheitstyp Klasse"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type__pms_room_type_id
-msgid "Room Type for which this Board Service is available"
-msgstr "Wohneinheitstyp, für den dieser Verpflegungsservice verfügbar ist"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_folio_availability_wizard__room_type_id
@@ -10392,6 +10648,7 @@ msgid "Room Type:"
 msgstr "Wohneinheitstyp:"
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__room_type_ids
 #: model:ir.model.fields.selection,name:pms.selection__pms_massive_changes_wizard__apply_pricelists_on__room_types
 #: model:ir.ui.menu,name:pms.menu_open_pms_room_type_form_tree
 #: model_terms:ir.ui.view,arch_db:pms.account_journal_view_form
@@ -10423,6 +10680,20 @@ msgid ""
 msgstr ""
 "Das Check-In-Datum der Wohneinheitszeile sollte kleiner sein als das Check-"
 "Out-Datum!"
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_inventory_massive_changes_wizard__quota
+msgid ""
+"Room nights that can be sold per night within the scope. Use -1 for no quota "
+"and 0 to close the scope."
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_inventory_rule__quota
+msgid ""
+"Room nights that can be sold per night within this scope. Use -1 for no "
+"quota and 0 to close the scope."
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_folio__reservation_ids
@@ -10475,16 +10746,21 @@ msgid "Room type line in Booking Engine"
 msgstr "Wohneinheitstypzeile in der Buchungsmaschine"
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_pricelist_occupancy__room_type_id
+msgid "Room type these modifiers apply to"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_inventory_rule__room_type_id
+msgid "Room type whose inventory is limited by this rule"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type__price_base_room_type_id
 msgid ""
 "Room type whose price is the base of this one in the pricelists without a "
 "rule of their own for it"
 msgstr ""
-
-#. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__board_service_room_type_ids
-msgid "Room type's board services"
-msgstr "Verpflegungsleistungen des Wohneinheitstyps"
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_wizard_folio_changes__room_type_filter_ids
@@ -10497,6 +10773,13 @@ msgid ""
 "Room types to apply the changes to. Leave it empty to apply them to all the "
 "room types of the properties, except for the prices of the room types whose "
 "price is derived from another one"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_inventory_massive_changes_wizard__room_type_ids
+msgid ""
+"Room types to create the rules for. If empty, every room type of the "
+"properties given."
 msgstr ""
 
 #. module: pms
@@ -10628,10 +10911,14 @@ msgstr "SII Befreiungsgrund"
 
 #. module: pms
 #: model:ir.actions.act_window,name:pms.open_pms_sale_channel_form_tree
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__sale_channel_id
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__sale_channel_id
 #: model:ir.model.fields,field_description:pms.field_pms_property__sale_channel_id
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_line__sale_channel_id
 #: model:ir.model.fields,field_description:pms.field_res_partner__sale_channel_id
 #: model:ir.model.fields,field_description:pms.field_res_users__sale_channel_id
+#: model:ir.model.fields.selection,name:pms.selection__pms_inventory_massive_changes_wizard__level__sale_channel
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_sale_channel_view_form
 msgid "Sale Channel"
 msgstr "Verkaufskanal"
@@ -10817,6 +11104,13 @@ msgid "Sales Price"
 msgstr "Verkaufspreis"
 
 #. module: pms
+#. odoo-python
+#: code:addons/pms/models/pms_pricelist_occupancy.py:0
+#, python-format
+msgid "Same price"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_service_line__date
 msgid "Sate on which the product is to be consumed"
 msgstr "Status, in dem das Produkt konsumiert werden soll"
@@ -10826,6 +11120,23 @@ msgstr "Status, in dem das Produkt konsumiert werden soll"
 #: model_terms:ir.ui.view,arch_db:pms.wizard_folio_changes_view_form
 msgid "Saturday"
 msgstr "Samstag"
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__apply_on_saturday
+msgid "Saturdays"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__level
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_massive_changes_wizard
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_form
+msgid "Scope"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_inventory_massive_changes_wizard__level
+msgid "Scope the rules will be limited to"
+msgstr ""
 
 #. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.advanced_filters_wizard
@@ -11106,22 +11417,6 @@ msgid "Services included in the room reservation price"
 msgstr "Im Preis der Zimmerreservierung enthaltene Leistungen"
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service__board_service_line_ids
-#: model:ir.model.fields,help:pms.field_pms_board_service_room_type__board_service_line_ids
-msgid "Services included in this Board Service"
-msgstr "In dieser Verpflegung enthaltene Dienstleistungen"
-
-#. module: pms
-#: model:ir.model,name:pms.model_pms_board_service_line
-msgid "Services on Board Service included"
-msgstr "Verpflegungsleistung inklusive"
-
-#. module: pms
-#: model:ir.model,name:pms.model_pms_board_service_room_type_line
-msgid "Services on Board Service included in Room"
-msgstr "Verpflegungsleistung in Wohneinheit enthalten"
-
-#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_reservation__overnight_room
 #: model:ir.model.fields,help:pms.field_pms_reservation_line__overnight_room
 #: model:ir.model.fields,help:pms.field_pms_room_type__overnight_room
@@ -11137,6 +11432,13 @@ msgid "Set a value greater than 0.0 to activate a credit limit check"
 msgstr ""
 "Legen Sie einen Wert größer als 0,0 fest, um eine Kreditlimitprüfung zu "
 "aktivieren"
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/wizards/wizard_massive_inventory_changes.py:0
+#, python-format
+msgid "Set the quota, the maximum availability or both"
+msgstr ""
 
 #. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.pms_folio_view_form
@@ -11189,11 +11491,6 @@ msgid "Show Credit Limit"
 msgstr "Kreditlimit anzeigen"
 
 #. module: pms
-#: model:ir.model.fields,field_description:pms.field_pms_board_service__show_detail_report
-msgid "Show Detail Report"
-msgstr "Detailbericht anzeigen"
-
-#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__show_forecasted_qty_status_button
 msgid "Show Forecasted Qty Status Button"
 msgstr "Schaltfläche Prognostizierten Mengenstatus anzeigen"
@@ -11239,6 +11536,13 @@ msgid ""
 "Show all reservations for which date enter is before than aprox. 1 month"
 msgstr ""
 "Alle Reservierungen anzeigen, deren Eingabedatum älter als ca. 1 Monat ist"
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_room_type__board_show_detail_report
+#: model:ir.model.fields,field_description:pms.field_product_product__board_show_detail_report
+#: model:ir.model.fields,field_description:pms.field_product_template__board_show_detail_report
+msgid "Show board service detail on report"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_service_line__auto_qty
@@ -11324,11 +11628,6 @@ msgstr "Verkauft"
 #, python-format
 msgid "Some properties do not belong to the allowed companies"
 msgstr "Einige Unterkünfte gehören nicht zu den zugelassenen Unternehmen"
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_product_pricelist_item__board_service_room_type_id
-msgid "Specify a Board services on Room Types."
-msgstr "Geben Sie unter Wohneinheitstypen einen Verpflegungsdienst an."
 
 #. module: pms
 #: model:ir.model.fields.selection,name:pms.selection__pms_cancelation_rule__apply_on_late__days
@@ -11576,6 +11875,11 @@ msgstr "Zwischensummenpreis ohne Steuern"
 #: model_terms:ir.ui.view,arch_db:pms.wizard_folio_changes_view_form
 msgid "Sunday"
 msgstr "Sonntag"
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__apply_on_sunday
+msgid "Sundays"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_property__supplier_rank
@@ -11995,9 +12299,37 @@ msgid "The date of the reservation in reservation line"
 msgstr "Das Datum der Reservierung in der Reservierungszeile"
 
 #. module: pms
+#. odoo-python
+#: code:addons/pms/models/product_pricelist.py:0
+#, python-format
+msgid "The default board service of %s must be one of its board services"
+msgstr ""
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/models/pms_room_type.py:0
+#, python-format
+msgid ""
+"The default occupancy of %(room_type)s can't be higher than the occupancy it "
+"guarantees (%(max)s)"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_property__default_pricelist_id
 msgid "The default pricelist used in this property."
 msgstr "Die für diese Unterkunft verwendete Standardpreisliste."
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/wizards/wizard_massive_inventory_changes.py:0
+#, python-format
+msgid "The end date cannot be before the start date"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.constraint,message:pms.constraint_pms_availability_plan_board_rule_date_range
+msgid "The end date must be on or after the start date"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_folio__fiscal_position_id
@@ -12058,6 +12390,16 @@ msgid ""
 msgstr ""
 "Das Journal %(journal)s wird für vereinfachte Rechnungen in den "
 "Eigenschaften verwendet: %(properties)s"
+
+#. module: pms
+#: model:ir.model.constraint,message:pms.constraint_pms_availability_plan_rule_date_range
+msgid "The last night of an availability rule cannot be before the first one!"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.constraint,message:pms.constraint_pms_inventory_rule_date_range
+msgid "The last night of an inventory rule cannot be before the first one!"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_folio__manager_user_id
@@ -12122,6 +12464,13 @@ msgstr "Die bestellte Menge wurde aktualisiert."
 #, python-format
 msgid "The parameter Advanced price rules cannot be modified"
 msgstr "Der Parameter Erweiterte Preisregeln kann nicht geändert werden"
+
+#. module: pms
+#. odoo-python
+#: code:addons/pms/models/pms_inventory_rule.py:0
+#, python-format
+msgid "The partner %s is not an agency"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_property__has_unreconciled_entries
@@ -12761,6 +13110,11 @@ msgid "Thursday"
 msgstr "Donnerstag"
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__apply_on_thursday
+msgid "Thursdays"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_property__tz
 #: model_terms:ir.ui.view,arch_db:pms.pms_property_views_form
 msgid "Timezone"
@@ -12777,6 +13131,10 @@ msgid "Title"
 msgstr "Titel"
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_board_rule__date_to
+#: model:ir.model.fields,field_description:pms.field_pms_availability_plan_rule__date_to
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__date_to
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_rule__date_to
 #: model:ir.model.fields,field_description:pms.field_pms_massive_changes_wizard__end_date
 msgid "To"
 msgstr "Bis"
@@ -13031,17 +13389,15 @@ msgstr ""
 "Wahr, wenn die Interne Referenz im Anzeigenamen der Räume erscheinen soll"
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service__show_detail_report
-msgid "True if you want that board service detail to be shown on the report"
-msgstr ""
-"Wahr, wenn Sie möchten, dass die Details der Verpflegung im Bericht "
-"angezeigt werden"
-
-#. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.massive_changes_wizard
 #: model_terms:ir.ui.view,arch_db:pms.wizard_folio_changes_view_form
 msgid "Tuesday"
 msgstr "Dienstag"
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__apply_on_tuesday
+msgid "Tuesdays"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_booking_duplicate__reservation_type
@@ -13112,11 +13468,6 @@ msgid ""
 "Uncheck to archive the room closure reason and hide it from selection lists "
 "without removing the historical records that already reference it."
 msgstr ""
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_board_service__default_code
-msgid "Unique Board Service identification code per property"
-msgstr "Eindeutiger Verpfelgungsdienst Identifikationscode pro Objekt"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room__room_type_id
@@ -13221,6 +13572,24 @@ msgstr "Url-Anzeige"
 #: model:ir.model.fields,help:pms.field_res_company__url_advert
 msgid "Url to identify the ad"
 msgstr "Url zur Identifizierung der Anzeige"
+
+#. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_form
+msgid ""
+"Use <b>-1</b> for no limit and <b>0</b> to close the\n"
+"                            scope. Values apply to each night of the range. "
+"With no\n"
+"                            rule at all, the room type defaults are used."
+msgstr ""
+
+#. module: pms
+#: model_terms:ir.ui.view,arch_db:pms.pms_inventory_massive_changes_wizard
+msgid ""
+"Use <b>-1</b> for no limit and <b>0</b> to close the scope.\n"
+"                        The value you do not apply is written as the current "
+"default\n"
+"                        of the room type, so the rule stays neutral for it."
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_property__barcode
@@ -13385,11 +13754,6 @@ msgid "Vendors"
 msgstr "Verkäufer"
 
 #. module: pms
-#: model_terms:ir.ui.view,arch_db:pms.pms_room_type_view_form
-msgid "View Board Services"
-msgstr "Board Services ansehen"
-
-#. module: pms
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_form
 msgid "View Checkins"
 msgstr "Einchecken ansehen"
@@ -13469,6 +13833,11 @@ msgid "Wednesday"
 msgstr "Mittwoch"
 
 #. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_inventory_massive_changes_wizard__apply_on_wednesday
+msgid "Wednesdays"
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__weight
 msgid "Weight"
 msgstr "Gewicht"
@@ -13479,7 +13848,12 @@ msgid "Weight unit of measure label"
 msgstr "Etikett für die Maßeinheit Gewicht"
 
 #. module: pms
-#: model:ir.model.fields,help:pms.field_pms_reservation__board_service_room_manual
+#: model:ir.model.fields,help:pms.field_pms_pricelist_occupancy__summary
+msgid "What each guest of difference changes in the price"
+msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_reservation__board_service_manual
 msgid ""
 "When enabled, the reservation will NOT auto-assign a default board service "
 "even if the field is empty. This is set automatically when the user edits or "
@@ -13494,6 +13868,13 @@ msgid ""
 msgstr ""
 "Wenn Sie dieses Feld setzen, wird das Folio als nicht zu fakturieren "
 "betrachtet, auch wenn noch bestellte Mengen zur Fakturierung anstehen."
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_availability_plan_board_rule__closed
+msgid ""
+"Whether the board service can't be sold on these nights. Unchecked, it "
+"reopens what an earlier rule closes"
+msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type__price_derivation_type
@@ -13517,6 +13898,11 @@ msgstr "Assistent für erweiterte Filter"
 msgid "Wizard for massive changes on Availability Plans & Pricelists."
 msgstr ""
 "Assistent für massive Änderungen an Verfügbarkeitsplänen und Preislisten."
+
+#. module: pms
+#: model:ir.model,name:pms.model_pms_inventory_massive_changes_wizard
+msgid "Wizard for massive changes on the commercial inventory"
+msgstr ""
 
 #. module: pms
 #. odoo-python
@@ -13894,6 +14280,211 @@ msgstr ""
 #, python-format
 msgid "{room_name}: No room available in {checkin} <-> {checkout}."
 msgstr "{room_name}: Kein Zimmer verfügbar in {checkin} <-> {checkout}."
+
+#, python-format
+#~ msgid "Adults or Children must be checked"
+#~ msgstr "Erwachsene oder Kinder muss gewählt werden"
+
+#~ msgid "Allowed board service products"
+#~ msgstr "Erlaubte Pauschal-Dienst-Produkte"
+
+#~ msgid "Allowed board service room types"
+#~ msgstr "Erlaubte Zimmertypen für die Verpflegung"
+
+#~ msgid "Allowed services"
+#~ msgstr "Erlaubte Dienstleistungen"
+
+#, python-format
+#~ msgid ""
+#~ "Already exists another Board Service with the same code and properties"
+#~ msgstr ""
+#~ "Es ist bereits ein anderer Board-Dienst mit demselben Code und denselben "
+#~ "Eigenschaften vorhanden"
+
+#~ msgid "Apply by Default"
+#~ msgstr "Standardmäßig anwenden"
+
+#~ msgid "Apply service to adults"
+#~ msgstr "Service für Erwachsene anwenden"
+
+#~ msgid "Apply service to children"
+#~ msgstr "Dienst für Kindern anwenden"
+
+#~ msgid "Avail record"
+#~ msgstr "Verfügbarer Datensatz"
+
+#~ msgid "Avail record rules"
+#~ msgstr "Verfügbare Datensatzregeln"
+
+#~ msgid "Board Service Code"
+#~ msgstr "Verpflegung Code"
+
+#~ msgid "Board Service Line"
+#~ msgstr "Verpflegungszeile"
+
+#~ msgid "Board Service Line in which this service is included"
+#~ msgstr "Verpflegungszeile, in der dieser Dienst enthalten ist"
+
+#~ msgid "Board Service Lines"
+#~ msgstr "Verpflegungszeilen"
+
+#~ msgid "Board Service Name"
+#~ msgstr "Verpflegung Name"
+
+#~ msgid "Board Service Price"
+#~ msgstr "Verpflegung Preis"
+
+#~ msgid "Board Service Room"
+#~ msgstr "Verpflegung Zimmer"
+
+#~ msgid "Board Service Room Type in which this line is included"
+#~ msgstr "Verpflegung Zimmer Typ, in dem diese Zeile enthalten ist"
+
+#~ msgid "Board Service corresponding to this Board Service Room Type"
+#~ msgstr "Verpflegung, die diesem Verpflegung-Raumtyp entspricht"
+
+#~ msgid "Board Service in which this line is included"
+#~ msgstr "Verpflegung, in der diese Zeile enthalten ist"
+
+#~ msgid "Board Service included in Room"
+#~ msgstr "Verpflegung im Zimmer inbegriffen"
+
+#~ msgid "Board Service included in room type"
+#~ msgstr "Verpflegungsleistung im Zimmertyp enthalten"
+
+#~ msgid "Board Service included in the room"
+#~ msgstr "Verpflegung im Zimmer inbegriffen"
+
+#~ msgid "Board Services Room Type"
+#~ msgstr "Verpflegungen Zimmertyp"
+
+#~ msgid ""
+#~ "Board Services Room Type corresponding to this Board Service,One board "
+#~ "service for several room types"
+#~ msgstr ""
+#~ "Verpflegungen Zimmertyp, der dieser Verpflegung entspricht, Eine "
+#~ "Verpflegung für mehrere Zimmertypen"
+
+#~ msgid "Date for which availability rule applies"
+#~ msgstr "Datum, für das die Verfügbarkeitsregel gilt"
+
+#~ msgid "Generic Quota assigned."
+#~ msgstr "Generische Quote zugewiesen."
+
+#~ msgid "Get price on board service"
+#~ msgstr "Preis für Verpflegung erhalten"
+
+#~ msgid ""
+#~ "Indicates if this board service is applied by default in the room type"
+#~ msgstr ""
+#~ "Gibt an, ob diese Verpflegung standardmäßig im Raumtyp angewendet wird"
+
+#, python-format
+#~ msgid ""
+#~ "Integrity error: There's multiple board services with the same code %s "
+#~ "and properties"
+#~ msgstr ""
+#~ "Integritätsfehler: Es gibt mehrere Verpflegungen mit demselben Code %s "
+#~ "und denselben Eigenschaften"
+
+#~ msgid "Max Avail"
+#~ msgstr "Maximal verfügbar"
+
+#~ msgid "Maximum simultaneous availability on own Booking Engine"
+#~ msgstr ""
+#~ "Maximale gleichzeitige Verfügbarkeit auf der eigenen Buchungsmaschine"
+
+#~ msgid "Maximum simultaneous availability on own Booking Engine."
+#~ msgstr ""
+#~ "Maximale gleichzeitige Verfügbarkeit auf der eigenen Booking Engine."
+
+#~ msgid ""
+#~ "Only can exists one availability rule in the "
+#~ "same                          day for the same room type!"
+#~ msgstr ""
+#~ "Es kann nur eine Verfügbarkeitsregel am gleichen Tag für den gleichen "
+#~ "Wohneinheitstyp bestehen!"
+
+#, python-format
+#~ msgid "Only can set one default board service"
+#~ msgstr "Es kann nur eine Standard-Verpflegung eingestellt werden"
+
+#~ msgid "Plan Avail"
+#~ msgstr "Verfügbarkeitsplan"
+
+#~ msgid "Price for this Board Service Line/Product"
+#~ msgstr "Preis für diese Verpflegungszeile/Produkt"
+
+#~ msgid "Price for this Board Service Room Type Line/Product"
+#~ msgstr "Preis für diese/s Verpflegungs-Zimmertyp-Zeile/Produkt"
+
+#~ msgid ""
+#~ "Price for this Board Service. It corresponds to the sum of his board "
+#~ "service lines"
+#~ msgstr ""
+#~ "Preis für diese Verpflegung. Er entspricht der Summe seiner "
+#~ "Verpflegungszeilen"
+
+#~ msgid "Pricelists where this Board Service is available"
+#~ msgstr "Preislisten, wo dieser Board Service verfügbar ist"
+
+#~ msgid "Product associated with this board service line"
+#~ msgstr "Produkt, das mit dieser Verpflegungszeile verbunden ist"
+
+#~ msgid "Product associated with this board service room type line"
+#~ msgstr ""
+#~ "Produkt, das mit dieser Zeile des Raumtyps für die Verpflegung verbunden "
+#~ "ist"
+
+#~ msgid ""
+#~ "Property with access to the element; if not set, all properties can access"
+#~ msgstr ""
+#~ "Unterkunft mit Zugriff auf das Element; wenn nicht festgelegt, können "
+#~ "alle Unterkünfte auf das Element zugreifen"
+
+#~ msgid ""
+#~ "Property with access to the element; if not set, all property can access"
+#~ msgstr ""
+#~ "Unterkunft mit Zugriff auf das Element; wenn nicht festgelegt, können "
+#~ "alle Unterkünfte darauf zugreifen"
+
+#~ msgid "Real availability"
+#~ msgstr "Reale Verfügbarkeit"
+
+#~ msgid "Reservation rule by day"
+#~ msgstr "Reservierungsregel nach Tag"
+
+#~ msgid "Room Type for which this Board Service is available"
+#~ msgstr "Wohneinheitstyp, für den dieser Verpflegungsservice verfügbar ist"
+
+#~ msgid "Room type's board services"
+#~ msgstr "Verpflegungsleistungen des Wohneinheitstyps"
+
+#~ msgid "Services included in this Board Service"
+#~ msgstr "In dieser Verpflegung enthaltene Dienstleistungen"
+
+#~ msgid "Services on Board Service included"
+#~ msgstr "Verpflegungsleistung inklusive"
+
+#~ msgid "Services on Board Service included in Room"
+#~ msgstr "Verpflegungsleistung in Wohneinheit enthalten"
+
+#~ msgid "Show Detail Report"
+#~ msgstr "Detailbericht anzeigen"
+
+#~ msgid "Specify a Board services on Room Types."
+#~ msgstr "Geben Sie unter Wohneinheitstypen einen Verpflegungsdienst an."
+
+#~ msgid "True if you want that board service detail to be shown on the report"
+#~ msgstr ""
+#~ "Wahr, wenn Sie möchten, dass die Details der Verpflegung im Bericht "
+#~ "angezeigt werden"
+
+#~ msgid "Unique Board Service identification code per property"
+#~ msgstr "Eindeutiger Verpfelgungsdienst Identifikationscode pro Objekt"
+
+#~ msgid "View Board Services"
+#~ msgstr "Board Services ansehen"
 
 #~ msgid "Children Occupying"
 #~ msgstr "Kinder besetzend"
