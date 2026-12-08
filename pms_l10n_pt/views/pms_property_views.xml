@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="pms_property_views_form_l10n_pt" model="ir.ui.view">
+        <field name="name">pms.property.form.l10n_pt</field>
+        <field name="model">pms.property</field>
+        <field name="inherit_id" ref="pms.pms_property_views_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='property_settings']" position="after">
+                <page
+                    string="Portugal"
+                    name="property_l10n_pt"
+                    attrs="{'invisible': [('country_code', '!=', 'PT')]}"
+                >
+                    <field name="country_code" invisible="1" />
+                    <group>
+                        <group string="Establishment">
+                            <field name="rnet" />
+                        </group>
+                    </group>
+                    <group string="SIBA (guest registration bulletins)">
+                        <group>
+                            <field name="siba_enabled" />
+                            <field name="siba_environment" />
+                            <field name="siba_start_date" />
+                            <field name="siba_vat" />
+                            <field name="siba_establishment" />
+                            <field name="siba_access_key" password="True" />
+                        </group>
+                        <group>
+                            <field name="siba_abbreviation" />
+                            <field name="siba_contact_name" />
+                            <field name="siba_file_number" />
+                        </group>
+                    </group>
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        attrs="{'invisible': [('siba_missing_configuration', '=', False)]}"
+                    >
+                        <strong>SIBA cannot send yet. Missing:</strong>
+                        <field name="siba_missing_configuration" />
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
