@@ -905,11 +905,18 @@ class PmsReservation(models.Model):
         """Keep a service for each product the board service makes the guests
         consume: the ones already there are kept untouched (with their prices),
         the missing ones are added and the ones no longer consumed removed.
-        Board services added by other means than the board service of the
-        reservation (without guest type) are left alone"""
+        A reservation with board services without guest type (added by other
+        means than its board service, or kept from before board services were
+        products) is left alone: it already has its board, and adding the
+        products of the board service would charge it twice"""
         if self.env.context.get("skip_compute_board_service_ids", False):
             return
         for reservation in self:
+            if reservation.service_ids.filtered(
+                lambda service: service.is_board_service
+                and not service.board_guest_type
+            ):
+                continue
             if reservation.board_service_id:
                 consumed = reservation.board_service_id._get_board_service_products(
                     reservation.adults, reservation.children
