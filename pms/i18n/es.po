@@ -11519,9 +11519,12 @@ msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_folio__fiscal_position_id
-msgid "The fiscal position depends on the location of the client"
+msgid ""
+"Fiscal position set on the customer, if any. Automatic fiscal positions are "
+"not applied: the stay is taxed where the property is."
 msgstr ""
-"La posición fiscal determina las tasas/cuentas usadas para este contacto."
+"Posición fiscal indicada en el cliente, si la tiene. Las posiciones fiscales "
+"automáticas no se aplican: la estancia tributa donde está el alojamiento."
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_property__property_account_position_id

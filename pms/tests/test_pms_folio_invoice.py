@@ -838,6 +838,124 @@ class TestPmsFolioInvoice(TestPms, AccountTestInvoicingCommon):
             "The new day should go to a new sale line with its price",
         )
 
+    def _create_foreign_customer_scenario(self):
+        """
+        Room type with a price-included 10% tax, and an automatic fiscal
+        position for customers of another country that maps it to a
+        price-included 0% tax (as the extra-EU regime of a chart does).
+        """
+        company = self.property.company_id
+        tax_10 = self.env["account.tax"].create(
+            {
+                "name": "Test sale tax 10% included",
+                "amount_type": "percent",
+                "amount": 10,
+                "type_tax_use": "sale",
+                "price_include": True,
+                "company_id": company.id,
+            }
+        )
+        tax_0 = self.env["account.tax"].create(
+            {
+                "name": "Test sale tax 0% included",
+                "amount_type": "percent",
+                "amount": 0,
+                "type_tax_use": "sale",
+                "price_include": True,
+                "company_id": company.id,
+            }
+        )
+        self.room_type_double.product_id.taxes_id = [(6, 0, tax_10.ids)]
+        self.env["account.fiscal.position"].create(
+            {
+                "name": "Automatic fiscal position for foreign customers",
+                "auto_apply": True,
+                "country_id": self.env.ref("base.br").id,
+                "company_id": company.id,
+                "tax_ids": [(0, 0, {"tax_src_id": tax_10.id, "tax_dest_id": tax_0.id})],
+            }
+        )
+        customer = self.env["res.partner"].create(
+            {"name": "Foreign customer", "country_id": self.env.ref("base.br").id}
+        )
+        return tax_10, tax_0, customer
+
+    def _create_one_night_reservation(self, partner):
+        return self.env["pms.reservation"].create(
+            {
+                "pms_property_id": self.property.id,
+                "checkin": datetime.datetime.now(),
+                "checkout": datetime.datetime.now() + datetime.timedelta(days=1),
+                "adults": 2,
+                "room_type_id": self.room_type_double.id,
+                "partner_id": partner.id,
+                "sale_channel_origin_id": self.sale_channel_direct1.id,
+            }
+        )
+
+    def _room_invoice_lines(self, folio):
+        return folio.move_ids.invoice_line_ids.filtered(
+            lambda line: line.product_id == self.room_type_double.product_id
+        )
+
+    def test_foreign_customer_keeps_property_taxes(self):
+        """
+        The stay is taxed where the property is: a customer whose country
+        matches an automatic fiscal position gets no fiscal position on the
+        folio, the night keeps its price with the tax included and so does
+        the invoice.
+        """
+        tax_10, _tax_0, customer = self._create_foreign_customer_scenario()
+        reservation = self._create_one_night_reservation(customer)
+        folio = reservation.folio_id
+        self.assertFalse(
+            folio.fiscal_position_id,
+            "An automatic fiscal position should not be set on the folio",
+        )
+        self.assertEqual(reservation.tax_ids, tax_10)
+        self.assertEqual(
+            reservation.reservation_line_ids.price,
+            25,
+            "The night price should keep its included tax",
+        )
+        folio._create_invoices()
+        self.assertFalse(folio.move_ids.fiscal_position_id)
+        self.assertEqual(self._room_invoice_lines(folio).tax_ids, tax_10)
+        self.assertEqual(folio.move_ids.amount_total, 25)
+
+    def test_customer_explicit_fiscal_position_is_applied(self):
+        """
+        A fiscal position set explicitly on the customer (an exemption,
+        for instance) is still applied to the folio and its taxes.
+        """
+        tax_10, tax_0, customer = self._create_foreign_customer_scenario()
+        exemption = self.env["account.fiscal.position"].create(
+            {
+                "name": "Explicit exemption",
+                "company_id": self.property.company_id.id,
+                "tax_ids": [(0, 0, {"tax_src_id": tax_10.id, "tax_dest_id": tax_0.id})],
+            }
+        )
+        customer.with_company(
+            self.property.company_id
+        ).property_account_position_id = exemption
+        reservation = self._create_one_night_reservation(customer)
+        self.assertEqual(reservation.folio_id.fiscal_position_id, exemption)
+        self.assertEqual(reservation.tax_ids, tax_0)
+
+    def test_invoice_other_partner_without_automatic_fiscal_position(self):
+        """
+        Invoicing the folio to another partner whose country matches an
+        automatic fiscal position keeps the property taxes too.
+        """
+        tax_10, _tax_0, customer = self._create_foreign_customer_scenario()
+        reservation = self._create_one_night_reservation(self.partner_id)
+        folio = reservation.folio_id
+        folio._create_invoices(partner_invoice_id=customer.id)
+        self.assertEqual(folio.move_ids.partner_id, customer)
+        self.assertFalse(folio.move_ids.fiscal_position_id)
+        self.assertEqual(self._room_invoice_lines(folio).tax_ids, tax_10)
+
     def _test_invoice_line_group_by_room_type_sections(self):
         """Test create and invoice from the Folio, and check qty invoice/to invoice,
         and the grouped invoice lines by room type, by one

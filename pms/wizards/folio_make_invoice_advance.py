@@ -162,10 +162,8 @@ class FolioAdvancePaymentInv(models.TransientModel):
         if partner_id == order.partner_id:
             fiscal_position = order.fiscal_position_id
         else:
-            fiscal_position = (
-                self.env["account.fiscal.position"]
-                .with_company(order.company_id)
-                ._get_fiscal_position(partner_id)
+            fiscal_position = order._get_partner_fiscal_position(
+                partner_id, order.company_id
             )
             product = line.product_id
             taxes = fiscal_position.map_tax(
