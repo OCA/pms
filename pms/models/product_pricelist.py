@@ -123,6 +123,32 @@ class ProductPricelist(models.Model):
             )
         return domain
 
+    # Rules covering many products: they do not stand for a room type deriving
+    # its price, which only answers to the rules of its variant or product
+    _PRICE_DERIVATION_GENERIC_RULES = ("2_product_category", "3_global")
+
+    def _get_price_derivation_products(self, products):
+        """The products that are room types deriving their price in the pricelist.
+
+        One query per computation, whatever the number of products. It is the
+        same whoever asks: the configuration is read as stored.
+        """
+        self.ensure_one()
+        if products._name != "product.product":
+            return products.browse()
+        room_types = (
+            self.env["pms.room.type"]
+            .sudo()
+            .with_context(active_test=False)
+            .search(
+                [
+                    ("product_id", "in", products.ids),
+                    ("price_base_room_type_id", "!=", False),
+                ]
+            )
+        )
+        return products.browse(room_types._get_price_derivation(self).product_id.ids)
+
     def _compute_price_rule(self, products, qty, uom=None, date=False, **kwargs):
         """Inherit the method to add the consumption date logic
         if consuption_date is passed as a parameter in kwargs
@@ -148,6 +174,7 @@ class ProductPricelist(models.Model):
         # Fetch all rules potentially matching specified products/templates/categories
         # and date
         rules = self._get_applicable_rules(products, date, **kwargs)
+        derived_products = self._get_price_derivation_products(products)
 
         results = {}
         for product in products:
@@ -168,6 +195,14 @@ class ProductPricelist(models.Model):
                 qty_in_product_uom = qty
 
             for rule in rules:
+                if (
+                    product in derived_products
+                    and rule.applied_on in self._PRICE_DERIVATION_GENERIC_RULES
+                ):
+                    # A room type deriving its price in this pricelist only
+                    # answers to the rules set for it: the generic ones are
+                    # for the products with no price of their own
+                    continue
                 if rule._is_applicable_for(product, qty_in_product_uom):
                     suitable_rule = rule
                     break

@@ -426,7 +426,8 @@ class PmsRoomType(models.Model):
         A room type derives its price from its base room type in the
         pricelists it is set to derive in, or in all of them when none is set.
         This is only where the derivation applies: the engine still uses a
-        rule of the pricelist covering the room type whenever there is one.
+        rule of the pricelist for the variant or the product of the room type
+        whenever there is one.
         Callers only rely on the result being empty or not, so the variation
         can come from elsewhere (e.g. a rule per pricelist) in the future.
         It is the same whoever asks: the configuration is read as stored.

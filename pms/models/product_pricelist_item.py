@@ -217,10 +217,12 @@ class ProductPricelistItem(models.Model):
     ):
         """Price of a room type derived from the price of its base room type.
 
-        Only reached when the pricelist has no rule at all for the product:
-        any rule covering the room type, its own items (overrides) as well as
-        generic rules, wins over the derivation. The base room type is priced
-        by the same pricelist, so it can derive its price in turn.
+        Only reached when the pricelist has no rule of its own for the room
+        type, that is, none for its variant or its product: those items
+        (overrides) win over the derivation, while the rules covering many
+        products (category or global) do not count for a room type deriving
+        its price in the pricelist. The base room type is priced by the same
+        pricelist, so it can derive its price in turn.
 
         :returns: the derived price, in the target currency, or None when the
             product is not a room type deriving its price in the pricelist of
