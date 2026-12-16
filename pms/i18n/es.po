@@ -1748,8 +1748,11 @@ msgstr ""
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type_image__name
-msgid "Alternative text of the image, read by screen readers and search engines"
-msgstr "Texto alternativo de la imagen, el que leen los lectores de pantalla y los buscadores"
+msgid ""
+"Alternative text of the image, read by screen readers and search engines"
+msgstr ""
+"Texto alternativo de la imagen, el que leen los lectores de pantalla y los "
+"buscadores"
 
 #. module: pms
 #: model:ir.model.fields.selection,name:pms.selection__res_partner__invoice_to_agency__always
@@ -3598,6 +3601,7 @@ msgstr "Creado por"
 #: model:ir.model.fields,field_description:pms.field_pms_room__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_room_type_class__create_uid
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_sale_channel__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_service__create_uid
 #: model:ir.model.fields,field_description:pms.field_pms_service_line__create_uid
@@ -3641,6 +3645,7 @@ msgstr "Creado por"
 #: model:ir.model.fields,field_description:pms.field_pms_room__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_room_type_class__create_date
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_sale_channel__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_service__create_date
 #: model:ir.model.fields,field_description:pms.field_pms_service_line__create_date
@@ -4086,6 +4091,7 @@ msgstr "Tipos de habitación derivados"
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_folio_sale_line__name
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__description
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__name
 #: model:ir.model.fields,field_description:pms.field_room_closure_reason__description
 #: model_terms:ir.ui.view,arch_db:pms.report_folio_document
 msgid "Description"
@@ -4257,6 +4263,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:pms.field_pms_room__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_room_type_class__display_name
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_sale_channel__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_service__display_name
 #: model:ir.model.fields,field_description:pms.field_pms_service_line__display_name
@@ -5417,6 +5424,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:pms.field_pms_room__id
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__id
 #: model:ir.model.fields,field_description:pms.field_pms_room_type_class__id
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__id
 #: model:ir.model.fields,field_description:pms.field_pms_sale_channel__id
 #: model:ir.model.fields,field_description:pms.field_pms_service__id
 #: model:ir.model.fields,field_description:pms.field_pms_service_line__id
@@ -5595,12 +5603,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:pms.field_pms_property__image_1920
 #: model:ir.model.fields,field_description:pms.field_pms_room__image_1920
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__image_1920
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__image_1920
 msgid "Image"
 msgstr "Imagen"
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_property__image_1024
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__image_1024
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__image_1024
 #: model:ir.model.fields,field_description:pms.field_pms_service__product_image
 msgid "Image 1024"
 msgstr "Imagen 1024"
@@ -5608,18 +5618,21 @@ msgstr "Imagen 1024"
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_property__image_128
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__image_128
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__image_128
 msgid "Image 128"
 msgstr "Imagen 128"
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_property__image_256
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__image_256
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__image_256
 msgid "Image 256"
 msgstr "Imagen 256"
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_property__image_512
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__image_512
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__image_512
 msgid "Image 512"
 msgstr "Imagen 512"
 
@@ -6612,6 +6625,7 @@ msgstr "Checkout del folio"
 #: model:ir.model.fields,field_description:pms.field_pms_room____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_room_type____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_room_type_class____last_update
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_sale_channel____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_service____last_update
 #: model:ir.model.fields,field_description:pms.field_pms_service_line____last_update
@@ -6660,6 +6674,7 @@ msgstr "Apellido"
 #: model:ir.model.fields,field_description:pms.field_pms_room__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_room_type_class__write_uid
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_sale_channel__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_service__write_uid
 #: model:ir.model.fields,field_description:pms.field_pms_service_line__write_uid
@@ -6703,6 +6718,7 @@ msgstr "Última Actualización por"
 #: model:ir.model.fields,field_description:pms.field_pms_room__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_room_type_class__write_date
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_sale_channel__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_service__write_date
 #: model:ir.model.fields,field_description:pms.field_pms_service_line__write_date
@@ -9030,6 +9046,7 @@ msgstr "Propiedad con acceso al elemento;"
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_line__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_room__pms_property_id
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_service__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_service_line__pms_property_id
 #: model:ir.model.fields,field_description:pms.field_pms_team_member__pms_property_id
@@ -9162,8 +9179,12 @@ msgstr "Propiedad a la que pertenece el servicio"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type_image__pms_property_id
-msgid "Property whose room the image shows; if not set, it is shown in every property of the room type"
-msgstr "Hotel cuya habitación muestra la imagen; si no se indica, se muestra en todos los hoteles del tipo de habitación"
+msgid ""
+"Property whose room the image shows; if not set, it is shown in every "
+"property of the room type"
+msgstr ""
+"Hotel cuya habitación muestra la imagen; si no se indica, se muestra en "
+"todos los hoteles del tipo de habitación"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_reservation_line__pms_property_id
@@ -9846,6 +9867,7 @@ msgstr "Habitación destino"
 #: model:ir.model.fields,field_description:pms.field_pms_reservation__room_type_id
 #: model:ir.model.fields,field_description:pms.field_pms_reservation_duplicate__room_type_id
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__room_type_id
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__room_type_id
 #: model:ir.model.fields,field_description:pms.field_product_product__room_type_id
 #: model_terms:ir.ui.view,arch_db:pms.pms_inventory_rule_view_search
 #: model_terms:ir.ui.view,arch_db:pms.pms_reservation_view_form
@@ -10528,6 +10550,7 @@ msgstr "Enviar Correo Electrónico de Modificación"
 #: model:ir.model.fields,field_description:pms.field_pms_room__sequence
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__sequence
 #: model:ir.model.fields,field_description:pms.field_pms_room_type_class__sequence
+#: model:ir.model.fields,field_description:pms.field_pms_room_type_image__sequence
 #: model:ir.model.fields,field_description:pms.field_pms_service__sequence
 #: model:ir.model.fields,field_description:pms.field_pms_team_member__sequence
 #: model:ir.model.fields,field_description:pms.field_pms_ubication__sequence
@@ -11924,10 +11947,12 @@ msgid "The room of a reservation. "
 msgstr "Habitación de una reserva"
 
 #. module: pms
+#. odoo-python
 #: code:addons/pms/models/pms_room_type_image.py:0
 #, python-format
 msgid "The room type %(room_type)s is not available in %(property)s."
-msgstr "El tipo de habitación %(room_type)s no está disponible en %(property)s."
+msgstr ""
+"El tipo de habitación %(room_type)s no está disponible en %(property)s."
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_property__sale_channel_id
