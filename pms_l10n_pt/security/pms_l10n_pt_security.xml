@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="pms_siba_communication_company_rule" model="ir.rule">
+        <field name="name">PMS SIBA Bulletin Company Rule</field>
+        <field name="model_id" ref="model_pms_siba_communication" />
+        <field name="global" eval="True" />
+        <field name="domain_force">
+            ['|',('company_id','=',False),('company_id', 'in', company_ids)]
+        </field>
+    </record>
+    <record id="pms_siba_communication_property_rule" model="ir.rule">
+        <field name="name">PMS SIBA Bulletin Property Rule</field>
+        <field name="model_id" ref="model_pms_siba_communication" />
+        <field name="global" eval="True" />
+        <field name="domain_force">
+            [('pms_property_id', 'in', user.pms_property_ids.ids)]
+        </field>
+    </record>
+</odoo>

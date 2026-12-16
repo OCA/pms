@@ -1,0 +1,730 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pms_l10n_pt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 08:48+0000\n"
+"PO-Revision-Date: 2026-12-08 08:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "%(field)s (%(country)s has no SIBA code)"
+msgstr "%(field)s (%(country)s no tiene código SIBA)"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_property_views_form_l10n_pt
+msgid "<strong>SIBA cannot send yet. Missing:</strong>"
+msgstr "<strong>SIBA todavía no puede enviar. Falta:</strong>"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_siba_communication.py:0
+#, python-format
+msgid "A bulletin already sent cannot be cancelled: ask SIBA by email."
+msgstr "Un boletín ya enviado no se puede cancelar: pídelo a SIBA por correo."
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_property__siba_abbreviation
+msgid "Abbreviation of the establishment sent to SIBA (15 characters)"
+msgstr "Abreviatura del establecimiento que se envía a SIBA (15 caracteres)"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_siba_communication.py:0
+#, python-format
+msgid "Accepted by SIBA."
+msgstr "Aceptado por SIBA."
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_property__siba_access_key
+msgid "Access key of the establishment for the SIBA web service"
+msgstr "Clave de acceso del establecimiento al servicio web de SIBA"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_form
+msgid "Ask SIBA for a correction"
+msgstr "Pedir una corrección a SIBA"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__attempt_count
+msgid "Attempts"
+msgstr "Intentos"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "Birth date"
+msgstr "Fecha de nacimiento"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__bulletin_data
+msgid "Bulletin Data"
+msgstr "Datos del boletín"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_siba_communication__bulletin_data
+msgid "Bulletin data sent to SIBA (JSON)"
+msgstr "Datos del boletín enviados a SIBA (JSON)"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_siba_communication__entry_communication_id
+msgid "Bulletin of the entry, whose data the exit repeats"
+msgstr "Boletín de la entrada, cuyos datos repite la salida"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__pms_siba_communication__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: pms_l10n_pt
+#: model:res.partner.id_category,name:pms_l10n_pt.document_type_pt_citizen_card
+msgid "Citizen card"
+msgstr "Tarjeta de ciudadano (Portugal)"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#, python-format
+msgid "City"
+msgstr "Localidad"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "City of residence"
+msgstr "Localidad de residencia"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_property__siba_start_date
+msgid "Communicate guests from"
+msgstr "Comunicar huéspedes desde"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_property__siba_contact_name
+msgid "Contact person of the establishment sent to SIBA"
+msgstr "Persona de contacto del establecimiento que se envía a SIBA"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__correction_needed
+msgid "Correction Needed"
+msgstr "Necesita corrección"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__correction_reason
+msgid "Correction Reason"
+msgstr "Motivo de la corrección"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_search
+msgid "Correction needed"
+msgstr "Necesita corrección"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_siba_communication.py:0
+#, python-format
+msgid "Correction of bulletin: %(guest)s (%(unit)s/%(establishment)s)"
+msgstr "Corrección de boletín: %(guest)s (%(unit)s/%(establishment)s)"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_form
+msgid "Correction requested"
+msgstr "Corrección pedida"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "Country of residence"
+msgstr "País de residencia"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__deadline
+msgid "Deadline"
+msgstr "Fecha límite"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_siba_communication.py:0
+#, python-format
+msgid ""
+"Dear SIBA team,\n"
+"\n"
+"Please correct the bulletin of %(guest)s, entry on %(entry)s, sent on %(sent)s (file %(file)s).\n"
+"\n"
+"Reason: %(reason)s\n"
+"\n"
+"Correct data: \n"
+"\n"
+"Best regards,\n"
+"%(property)s"
+msgstr "Estimado equipo de SIBA:\n\nOs pedimos que corrijáis el boletín de %(guest)s, con entrada el %(entry)s, enviado el %(sent)s (fichero %(file)s).\n\nMotivo: %(reason)s\n\nDatos correctos: \n\nUn saludo,\n%(property)s"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "Document country"
+msgstr "País del documento"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "Document number"
+msgstr "Número de documento"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "Document type"
+msgstr "Tipo de documento"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_res_partner_id_category__siba_document_type
+msgid "Document type sent to SIBA (Portugal) in the guest bulletin"
+msgstr "Tipo de documento que se envía a SIBA (Portugal) en el boletín del huésped"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__pms_siba_communication__event__entry
+msgid "Entry"
+msgstr "Entrada"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__entry_date
+msgid "Entry Date"
+msgstr "Fecha de entrada"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__entry_communication_id
+msgid "Entry bulletin"
+msgstr "Boletín de entrada"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_property_views_form_l10n_pt
+msgid "Establishment"
+msgstr "Establecimiento"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__event
+msgid "Event"
+msgstr "Movimiento"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__pms_siba_communication__event__exit
+msgid "Exit"
+msgstr "Salida"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__exit_date
+msgid "Exit Date"
+msgstr "Fecha de salida"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__file_number
+msgid "File number"
+msgstr "Número de fichero"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__request_xml
+msgid "File sent"
+msgstr "Fichero enviado"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__checkin_partner_id
+msgid "Guest"
+msgstr "Huésped"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__guest_name
+msgid "Guest name"
+msgstr "Nombre del huésped"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__res_partner_id_category__siba_document_type__b
+#: model:res.partner.id_category,name:pms_l10n_pt.document_type_identity_card
+msgid "Identity card"
+msgstr "Documento de identidad"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication____last_update
+msgid "Last Modified on"
+msgstr "Última modificación el"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_property__siba_file_number
+msgid "Last SIBA file number"
+msgstr "Último número de fichero SIBA"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_siba_communication__deadline
+msgid "Last day to report the movement to SIBA (3 working days)"
+msgstr "Último día para comunicar el movimiento a SIBA (3 días hábiles)"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "Last name"
+msgstr "Apellidos"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__message
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_property__siba_missing_configuration
+msgid "Missing SIBA configuration"
+msgstr "Configuración de SIBA pendiente"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__pms_siba_communication__state__blocked
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_search
+msgid "Missing configuration"
+msgstr "Falta configuración"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_siba_communication.py:0
+#, python-format
+msgid "Missing configuration: %s"
+msgstr "Falta configuración: %s"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_siba_communication.py:0
+#, python-format
+msgid "Movement before %s: not reported."
+msgstr "Movimiento anterior al %s: no se comunica."
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#, python-format
+msgid "Name"
+msgstr "Nombre"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "Nationality"
+msgstr "Nacionalidad"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_siba_communication.py:0
+#, python-format
+msgid "Nothing to send: the bulletin is %s."
+msgstr "Nada que enviar: el boletín está en estado %s."
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_property__siba_establishment
+msgid "Number of the establishment in SIBA"
+msgstr "Número del establecimiento en SIBA"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_siba_communication__file_number
+msgid "Numero_Ficheiro of the last file sent"
+msgstr "Numero_Ficheiro del último fichero enviado"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_property__siba_start_date
+msgid ""
+"Only entries and exits from this date are sent to SIBA. Guests already "
+"reported by a previous system are left out"
+msgstr "Solo se envían a SIBA las entradas y salidas desde esta fecha. Los huéspedes ya comunicados por otro sistema se quedan fuera"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__res_partner_id_category__siba_document_type__o
+msgid "Other document"
+msgstr "Otro documento"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_search
+msgid "Overdue"
+msgstr "Fuera de plazo"
+
+#. module: pms_l10n_pt
+#: model:ir.model,name:pms_l10n_pt.model_pms_checkin_partner
+msgid "Partner Checkins"
+msgstr ""
+
+#. module: pms_l10n_pt
+#: model:ir.model,name:pms_l10n_pt.model_res_partner_id_category
+msgid "Partner ID Category"
+msgstr ""
+
+#. module: pms_l10n_pt
+#: model:ir.model,name:pms_l10n_pt.model_res_partner_id_number
+msgid "Partner ID Number"
+msgstr ""
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__res_partner_id_category__siba_document_type__p
+msgid "Passport"
+msgstr "Pasaporte"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__pms_siba_communication__state__pending
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_search
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#, python-format
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_property_views_form_l10n_pt
+msgid "Portugal"
+msgstr "Portugal"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#, python-format
+msgid "Postal code (NNNN-NNN)"
+msgstr "Código postal (NNNN-NNN)"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__pms_property__siba_environment__production
+msgid "Production"
+msgstr "Producción"
+
+#. module: pms_l10n_pt
+#: model:ir.model,name:pms_l10n_pt.model_pms_property
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__pms_property_id
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_search
+msgid "Property"
+msgstr "Hotel"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_property__rnet
+msgid "RNET number"
+msgstr "Número RNET"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_property__rnet
+msgid ""
+"Registration number of the establishment in the Portuguese national register"
+" of tourist establishments (RNET)"
+msgstr "Número de registro del establecimiento en el Registo Nacional de Empreendimentos Turísticos (RNET) de Portugal"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__pms_siba_communication__state__error
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_search
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__reservation_id
+msgid "Reservation"
+msgstr "Reserva"
+
+#. module: pms_l10n_pt
+#: model:res.partner.id_category,name:pms_l10n_pt.document_type_pt_residence_permit
+msgid "Residence permit"
+msgstr "Permiso de residencia (Portugal)"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_form
+msgid "Result"
+msgstr "Resultado"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_siba_communication__message
+msgid "Result of the last attempt"
+msgstr "Resultado del último intento"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_form
+msgid "Retry"
+msgstr "Reintentar"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_siba_communication__error_codes
+msgid "Return codes of SIBA in the last attempt"
+msgstr "Códigos de retorno de SIBA en el último intento"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_property_views_form_l10n_pt
+msgid "SIBA (guest registration bulletins)"
+msgstr "SIBA (boletines de alojamiento)"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_property__siba_vat
+#, python-format
+msgid "SIBA NIF"
+msgstr "NIF de SIBA"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_property__siba_access_key
+#, python-format
+msgid "SIBA access key"
+msgstr "Clave de acceso de SIBA"
+
+#. module: pms_l10n_pt
+#: model:ir.model,name:pms_l10n_pt.model_pms_siba_communication
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_form
+msgid "SIBA bulletin"
+msgstr "Boletín SIBA"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_siba_communication.py:0
+#, python-format
+msgid "SIBA bulletin of %s"
+msgstr "Boletín SIBA de %s"
+
+#. module: pms_l10n_pt
+#: model:ir.actions.act_window,name:pms_l10n_pt.action_pms_siba_communication
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_checkin_partner__siba_communication_ids
+#: model:ir.ui.menu,name:pms_l10n_pt.menu_pms_siba_communication
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_search
+msgid "SIBA bulletins"
+msgstr "Boletines SIBA"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__error_codes
+msgid "SIBA codes"
+msgstr "Códigos SIBA"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_property__siba_contact_name
+#, python-format
+msgid "SIBA contact"
+msgstr "Contacto en SIBA"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_siba_communication.py:0
+#, python-format
+msgid "SIBA could not be reached after %(count)s attempts: %(error)s"
+msgstr "No se pudo conectar con SIBA tras %(count)s intentos: %(error)s"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "SIBA data missing or not valid for %(guest)s: %(problems)s"
+msgstr "Faltan datos para SIBA o no son válidos en %(guest)s: %(problems)s"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_res_partner_id_category__siba_document_type
+msgid "SIBA document type"
+msgstr "Tipo de documento SIBA"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_property__siba_environment
+msgid "SIBA environment"
+msgstr "Entorno de SIBA"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_property__siba_establishment
+#, python-format
+msgid "SIBA establishment"
+msgstr "Establecimiento en SIBA"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#, python-format
+msgid "SIBA is not enabled"
+msgstr "SIBA no está activado"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__response_text
+msgid "SIBA response"
+msgstr "Respuesta de SIBA"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_property__siba_enabled
+msgid "Send bulletins to SIBA"
+msgstr "Enviar boletines a SIBA"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_property__siba_enabled
+msgid ""
+"Send to SIBA the accommodation bulletins of the foreign guests of this "
+"property (Portugal)"
+msgstr "Enviar a SIBA los boletines de alojamiento de los huéspedes extranjeros de este hotel (Portugal)"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__pms_siba_communication__state__sent
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_search
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__sent_date
+msgid "Sent Date"
+msgstr "Fecha de envío"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_property__siba_abbreviation
+#, python-format
+msgid "Short name in SIBA"
+msgstr "Nombre corto en SIBA"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,field_description:pms_l10n_pt.field_pms_siba_communication__state
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_search
+msgid "State"
+msgstr "Estado"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#, python-format
+msgid "Street"
+msgstr "Dirección"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_property__siba_vat
+msgid ""
+"Tax number (NIF) of the operator of the establishment, as registered in SIBA"
+msgstr "NIF de la empresa que explota el establecimiento, tal como está registrado en SIBA"
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_form
+msgid "Technical data"
+msgstr "Datos técnicos"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields.selection,name:pms_l10n_pt.selection__pms_property__siba_environment__test
+msgid "Test"
+msgstr "Pruebas"
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_property__siba_environment
+msgid ""
+"Test sends to the SIBA test service with its public credentials: use it only"
+" with fictitious guests"
+msgstr "Pruebas envía al servicio de pruebas de SIBA con sus credenciales públicas: úsalo solo con huéspedes ficticios"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#, python-format
+msgid "The SIBA NIF must have 9 digits."
+msgstr "El NIF de SIBA tiene que tener 9 dígitos."
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_property.py:0
+#, python-format
+msgid "The SIBA establishment must be a number of up to 2 digits."
+msgstr "El establecimiento en SIBA tiene que ser un número de hasta 2 dígitos."
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "The check-in was undone after the bulletin was sent."
+msgstr "Se deshizo el check-in después de enviar el boletín."
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_siba_communication__company_id
+msgid "The company that owns or operates this property."
+msgstr "La compañía propietaria o que explota este hotel."
+
+#. module: pms_l10n_pt
+#: model:ir.model.fields,help:pms_l10n_pt.field_pms_siba_communication__correction_needed
+msgid ""
+"The data sent no longer matches the guest: SIBA has to be asked by email to "
+"correct it"
+msgstr "Los datos enviados ya no coinciden con el huésped: hay que pedir a SIBA por correo que los corrija"
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_checkin_partner.py:0
+#, python-format
+msgid "The guest data changed after the bulletin was sent."
+msgstr "Los datos del huésped cambiaron después de enviar el boletín."
+
+#. module: pms_l10n_pt
+#. odoo-python
+#: code:addons/pms_l10n_pt/models/pms_siba_communication.py:0
+#, python-format
+msgid "The guest of this bulletin no longer exists."
+msgstr "El huésped de este boletín ya no existe."
+
+#. module: pms_l10n_pt
+#: model_terms:ir.ui.view,arch_db:pms_l10n_pt.pms_siba_communication_view_search
+msgid "To review"
+msgstr "Por revisar"
