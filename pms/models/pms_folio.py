@@ -329,7 +329,8 @@ class PmsFolio(models.Model):
         store=True,
         readonly=False,
         domain="[('company_id', '=', company_id)]",
-        help="The fiscal position depends on the location of the client",
+        help="Fiscal position set on the customer, if any. Automatic fiscal "
+        "positions are not applied: the stay is taxed where the property is.",
         comodel_name="account.fiscal.position",
         index=True,
     )
@@ -571,22 +572,24 @@ class PmsFolio(models.Model):
 
     @api.depends("partner_id", "company_id")
     def _compute_fiscal_position_id(self):
-        cache = {}
         for folio in self:
-            if not folio.partner_id:
-                folio.fiscal_position_id = False
-                continue
-            key = (
-                folio.company_id.id,
-                folio.partner_id.id,
+            folio.fiscal_position_id = folio._get_partner_fiscal_position(
+                folio.partner_id, folio.company_id
             )
-            if key not in cache:
-                cache[key] = (
-                    self.env["account.fiscal.position"]
-                    .with_company(folio.company_id)
-                    ._get_fiscal_position(folio.partner_id)
-                )
-            folio.fiscal_position_id = cache[key]
+
+    @api.model
+    def _get_partner_fiscal_position(self, partner, company):
+        """Return the fiscal position to apply when invoicing ``partner``.
+
+        A stay and the services sold with it are taxed where the property
+        is, whatever the customer's country or VAT number. The automatic
+        fiscal positions (``auto_apply``) are chosen from those, so they
+        are not used here: only a fiscal position set explicitly on the
+        customer (an exemption, for instance) is applied.
+        """
+        if not partner:
+            return self.env["account.fiscal.position"]
+        return partner.with_company(company).property_account_position_id
 
     @api.model
     def _get_lang_selection_options(self):
@@ -2130,10 +2133,8 @@ class PmsFolio(models.Model):
         self.ensure_one()
         if partner_invoice_id and partner_invoice_id != self.partner_id.id:
             partner = self.env["res.partner"].browse(partner_invoice_id)
-            fiscal_position = (
-                self.env["account.fiscal.position"]
-                .with_company(self.company_id)
-                ._get_fiscal_position(partner)
+            fiscal_position = self._get_partner_fiscal_position(
+                partner, self.company_id
             )
         else:
             fiscal_position = self.fiscal_position_id

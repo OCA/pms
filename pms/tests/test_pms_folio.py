@@ -1501,54 +1501,37 @@ class TestPmsFolio(TestPms, AccountTestInvoicingCommon):
             "set correctly from the partner",
         )
 
-    def test_pms_folio_priority_fiscal_position_property(self):
+    def test_pms_folio_no_automatic_fiscal_position(self):
         """
-        Check that the fiscal_position_id field of the folio
-        takes precedence from automatic assignation.
+        Check that an automatic fiscal position (auto_apply) matching the
+        customer's country is not set on the folio: the stay is taxed
+        where the property is.
         """
-        fiscal_position_property = self.env["account.fiscal.position"].create(
-            {"name": "Fiscal Position Property"}
-        )
-        # automatic fiscal position for US country
         self.env["account.fiscal.position"].create(
             {
                 "name": "Automatic Fiscal Position",
                 "auto_apply": True,
                 "country_id": self.env.ref("base.us").id,
+                "company_id": self.pms_property1.company_id.id,
             }
         )
-        pms_propert_1 = self.env["pms.property"].create(
+        partner = self.env["res.partner"].create(
             {
-                "name": "Property with Fiscal Position",
-                "company_id": self.env.ref("base.main_company").id,
+                "name": "Fiscal Partner",
+                "country_id": self.env.ref("base.us").id,
             }
-        )
-        pms_propert_1.partner_id.property_account_position_id = (
-            fiscal_position_property.id
-        )
-        partner = (
-            self.env["res.partner"]
-            .with_company(pms_propert_1.company_id)
-            .create(
-                {
-                    "name": "Fiscal Partner",
-                    "country_id": self.env.ref("base.us").id,
-                }
-            )
         )
         folio = self.env["pms.folio"].create(
             {
-                "pms_property_id": pms_propert_1.id,
+                "pms_property_id": self.pms_property1.id,
                 "partner_name": partner.name,
                 "partner_id": partner.id,
             }
         )
         folio.env.invalidate_all()
-        self.assertEqual(
-            folio.fiscal_position_id.id,
-            fiscal_position_property.id,
-            "The fiscal_position_id of the folio was not set "
-            "correctly from the property",
+        self.assertFalse(
+            folio.fiscal_position_id,
+            "An automatic fiscal position should not be set on the folio",
         )
 
     def test_folio_partner_pricelist_from_another_property(self):
