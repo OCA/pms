@@ -110,6 +110,25 @@ class TestBoardService(TestPms):
             {(breakfast.product_variant_id, "all"): {3}},
         )
 
+    def test_board_service_without_guest_type_is_not_doubled(self):
+        """
+        A reservation that already has its board in a service without guest
+        type (kept from before board services were products) doesn't get the
+        products of its board service again when they are recomputed.
+        """
+        # ARRANGE
+        reservation = self._create_reservation(
+            adults=2, board_service_id=self.breakfast.id
+        )
+        board_service = reservation.service_ids.filtered("is_board_service")
+        board_service.board_guest_type = False
+        # ACT
+        reservation.adults = 3
+        # ASSERT
+        self.assertEqual(
+            reservation.service_ids.filtered("is_board_service"), board_service
+        )
+
     def test_adults_only_board_service_leaves_children_out(self):
         """
         A board service only with the Adult value isn't consumed by children.
