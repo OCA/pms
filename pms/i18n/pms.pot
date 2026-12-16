@@ -4363,6 +4363,13 @@ msgid "Fiscal Position"
 msgstr ""
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_folio__fiscal_position_id
+msgid ""
+"Fiscal position set on the customer, if any. Automatic fiscal positions are "
+"not applied: the stay is taxed where the property is."
+msgstr ""
+
+#. module: pms
 #: model:ir.model.fields.selection,name:pms.selection__pms_pricelist_occupancy__decrease_mode__amount
 #: model:ir.model.fields.selection,name:pms.selection__pms_pricelist_occupancy__increase_mode__amount
 #: model:ir.model.fields.selection,name:pms.selection__pms_room_type__price_derivation_type__amount
@@ -10954,11 +10961,6 @@ msgstr ""
 #. module: pms
 #: model:ir.model.constraint,message:pms.constraint_pms_availability_plan_board_rule_date_range
 msgid "The end date must be on or after the start date"
-msgstr ""
-
-#. module: pms
-#: model:ir.model.fields,help:pms.field_pms_folio__fiscal_position_id
-msgid "The fiscal position depends on the location of the client"
 msgstr ""
 
 #. module: pms
