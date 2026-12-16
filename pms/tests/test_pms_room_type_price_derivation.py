@@ -208,30 +208,113 @@ class TestPmsRoomTypePriceDerivation(TestPms):
             places=2,
         )
 
-    def test_generic_rule_wins_over_derivation(self):
-        """A category or global rule covering the room type is a rule of its own.
+    def _create_generic_rule(self, applied_on, pricelist=None, **vals):
+        values = {
+            "pricelist_id": (pricelist or self.pricelist1).id,
+            "applied_on": applied_on,
+            "compute_price": "percentage",
+            "percent_price": 50.0,
+        }
+        if applied_on == "2_product_category":
+            values["categ_id"] = self.superior.categ_id.id
+        values.update(vals)
+        return self.env["product.pricelist.item"].create(values)
 
-        The derivation only applies when the pricelist has no rule at all for
-        the room type, so a generic rule of the pricelist prices it instead.
+    def test_generic_rules_do_not_cover_a_derived_room_type(self):
+        """A category or global rule does not stand for a room type deriving.
+
+        The generic rules of the pricelist price the products with no price of
+        their own, not the room types that derive it from their base one.
         """
-        self.env["product.pricelist.item"].create(
-            {
-                "pricelist_id": self.pricelist1.id,
-                "applied_on": "2_product_category",
-                "categ_id": self.superior.categ_id.id,
-                "compute_price": "percentage",
-                "percent_price": 50.0,
-            }
+        for applied_on in ("2_product_category", "3_global"):
+            with self.subTest(applied_on=applied_on):
+                rule = self._create_generic_rule(applied_on)
+                self.assertAlmostEqual(
+                    self._price(self.superior),
+                    110.0,
+                    places=2,
+                    msg="Derived from the base room type, not 50% of 300",
+                )
+                self.assertAlmostEqual(
+                    self._price(self.double),
+                    100.0,
+                    places=2,
+                    msg="Items of the room type itself still win over the rule",
+                )
+                rule.unlink()
+
+    def test_generic_rules_keep_pricing_the_other_products(self):
+        """The generic rules still apply to what does not derive its price."""
+        self._create_generic_rule("3_global")
+        plain = self._create_room_type("Plain", "PD_PLN", list_price=300.0)
+        self.assertAlmostEqual(
+            self._price(plain), 150.0, places=2, msg="50% of 300 as before"
+        )
+        self.assertAlmostEqual(self._price(self.superior), 110.0, places=2)
+
+    def test_generic_rule_over_the_base_room_type(self):
+        """The base room type is priced by the pricelist like any other one."""
+        self._create_generic_rule("3_global")
+        self.assertAlmostEqual(
+            self._price(self.superior, self.date + datetime.timedelta(days=9)),
+            210.0,
+            places=2,
+            msg="(50% of the list price of 400) + 10 the day it has no item",
+        )
+
+    def test_generic_rule_wins_where_the_room_type_does_not_derive(self):
+        """Out of the pricelists it derives in, a room type is priced by them."""
+        self._create_generic_rule("3_global", pricelist=self.pricelist2)
+        self.superior.price_derivation_pricelist_ids = self.pricelist1
+        self.assertAlmostEqual(
+            self._price(self.superior, pricelist=self.pricelist2),
+            150.0,
+            places=2,
+            msg="50% of 300 in the pricelist it does not derive in",
+        )
+        self.assertAlmostEqual(self._price(self.superior), 110.0, places=2)
+
+    def test_product_rule_of_the_derived_room_type_wins_over_derivation(self):
+        """A rule for the product of the room type is a rule of its own."""
+        rule = self._create_generic_rule(
+            "1_product",
+            product_tmpl_id=self.superior.product_id.product_tmpl_id.id,
+            pms_property_ids=[(6, 0, self.pms_property1.ids)],
         )
         self.assertAlmostEqual(
             self._price(self.superior), 150.0, places=2, msg="50% of 300"
         )
+        rule.unlink()
+        self.assertAlmostEqual(self._price(self.superior), 110.0, places=2)
+
+    def test_item_wins_over_generic_rule_and_derivation(self):
+        """An item of the room type sets its price whatever the generic rules."""
+        self._create_generic_rule("3_global")
+        self._set_price(self.superior, self.date, 150.0)
+        self.assertAlmostEqual(self._price(self.superior), 150.0, places=2)
         self.assertAlmostEqual(
-            self._price(self.double),
-            100.0,
+            self._price(self.superior, self.next_date),
+            130.0,
             places=2,
-            msg="Items of the room type itself still win over the generic rule",
+            msg="The other dates follow the base room type",
         )
+
+    def test_generic_rule_based_on_another_pricelist(self):
+        """A generic rule taking its price from another pricelist is skipped too.
+
+        E.g. a pricelist falling back to the default prices of the chain for
+        everything: the room types deriving their price there follow their
+        base room type instead.
+        """
+        self._create_generic_rule(
+            "3_global",
+            compute_price="formula",
+            base="pricelist",
+            base_pricelist_id=self.pricelist2.id,
+            percent_price=0.0,
+        )
+        self._set_price(self.superior, self.date, 90.0, pricelist=self.pricelist2)
+        self.assertAlmostEqual(self._price(self.superior), 110.0, places=2)
 
     def test_pricelist_restriction(self):
         """The price is only derived in the pricelists set on the room type."""
@@ -264,8 +347,10 @@ class TestPmsRoomTypePriceDerivation(TestPms):
         """A pricelist based on another one by a generic rule applies on top.
 
         E.g. a channel rate being 38% more than the standard one: the derived
-        room type gets 38% more than its derived standard price.
+        room type gets 38% more than its derived standard price, as long as it
+        does not derive its price in the channel pricelist.
         """
+        self.superior.price_derivation_pricelist_ids = self.pricelist1
         channel_pricelist = self.env["product.pricelist"].create(
             {
                 "name": "Channel",
@@ -293,6 +378,39 @@ class TestPmsRoomTypePriceDerivation(TestPms):
             151.8,
             places=2,
             msg="(100 + 10) * 1.38",
+        )
+
+    def test_derived_in_the_pricelist_on_top_of_another(self):
+        """Deriving in a pricelist based on another one derives from its prices.
+
+        With no restriction, the room type derives its price in the channel
+        pricelist too: from the price of the base room type there, not on top
+        of the price it derives in the standard pricelist.
+        """
+        channel_pricelist = self.env["product.pricelist"].create(
+            {
+                "name": "Channel",
+                "item_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "applied_on": "2_product_category",
+                            "categ_id": self.superior.categ_id.id,
+                            "compute_price": "formula",
+                            "base": "pricelist",
+                            "base_pricelist_id": self.pricelist1.id,
+                            "price_discount": -38.0,
+                        },
+                    )
+                ],
+            }
+        )
+        self.assertAlmostEqual(
+            self._price(self.superior, pricelist=channel_pricelist),
+            148.0,
+            places=2,
+            msg="(100 * 1.38) + 10",
         )
 
     def test_derived_pricelist_with_rules_for_base_only(self):
