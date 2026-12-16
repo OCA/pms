@@ -1747,6 +1747,11 @@ msgid "Alreay exist other property with this ref: %(name)s (%(ref)s)"
 msgstr ""
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_room_type_image__name
+msgid "Alternative text of the image, read by screen readers and search engines"
+msgstr "Texto alternativo de la imagen, el que leen los lectores de pantalla y los buscadores"
+
+#. module: pms
 #: model:ir.model.fields.selection,name:pms.selection__res_partner__invoice_to_agency__always
 msgid "Always"
 msgstr "Siempre"
@@ -4758,6 +4763,11 @@ msgid "Float Field Value"
 msgstr "Valor de Campo Flotante"
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_room__size_m2
+msgid "Floor area of the room in square meters"
+msgstr "Superficie de la habitación en metros cuadrados"
+
+#. module: pms
 #: model:ir.actions.act_window,name:pms.open_pms_folio1_form_tree_all
 #: model:ir.model.fields,field_description:pms.field_pms_booking_engine__folio_id
 #: model:ir.model.fields,field_description:pms.field_pms_checkin_partner__folio_id
@@ -5622,6 +5632,17 @@ msgstr ""
 #: model:ir.model.fields,help:pms.field_pms_service__product_image
 msgid "Image of the service"
 msgstr "Causa de estar Fuera de Servicio"
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_room_type__room_type_image_ids
+#: model_terms:ir.ui.view,arch_db:pms.pms_room_type_view_form
+msgid "Images"
+msgstr "Imágenes"
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_room_type__room_type_image_ids
+msgid "Images of the room type, common or of a property"
+msgstr "Imágenes del tipo de habitación, comunes o de un hotel"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type__standard_price
@@ -7910,6 +7931,11 @@ msgid "Order date of reservation"
 msgstr "Fecha de pedido de la reserva"
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_room_type_image__sequence
+msgid "Order of the image; the first one is the cover of the room type"
+msgstr "Orden de la imagen; la primera es la portada del tipo de habitación"
+
+#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room__assignment_sequence
 msgid ""
 "Order used to automatically assign rooms on reservations without a specific "
@@ -9135,6 +9161,11 @@ msgid "Property to which the service belongs"
 msgstr "Propiedad a la que pertenece el servicio"
 
 #. module: pms
+#: model:ir.model.fields,help:pms.field_pms_room_type_image__pms_property_id
+msgid "Property whose room the image shows; if not set, it is shown in every property of the room type"
+msgstr "Hotel cuya habitación muestra la imagen; si no se indica, se muestra en todos los hoteles del tipo de habitación"
+
+#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_reservation_line__pms_property_id
 msgid "Property with access to the element"
 msgstr "Propiedad con acceso al elemento"
@@ -9838,6 +9869,11 @@ msgid "Room Type Class"
 msgstr "Clase del Tipo de Habitación"
 
 #. module: pms
+#: model:ir.model,name:pms.model_pms_room_type_image
+msgid "Room Type Image"
+msgstr "Imagen del tipo de habitación"
+
+#. module: pms
 #: model:ir.model.fields,help:pms.field_pms_folio_availability_wizard__room_type_id
 #: model:ir.model.fields,help:pms.field_pms_reservation_duplicate__room_type_id
 msgid "Room Type reserved"
@@ -9954,6 +9990,11 @@ msgstr "Tipo de habitación para el que se aplica la regla de disponibilidad"
 #: model:ir.model,name:pms.model_pms_folio_availability_wizard
 msgid "Room type line in Booking Engine"
 msgstr "Línea de tipo de habitación en el Motor de Reservas"
+
+#. module: pms
+#: model:ir.model.fields,help:pms.field_pms_room_type_image__room_type_id
+msgid "Room type shown in the image"
+msgstr "Tipo de habitación que muestra la imagen"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_pricelist_occupancy__room_type_id
@@ -10837,6 +10878,11 @@ msgstr "Factura simplificada"
 #: model:ir.model.fields,field_description:pms.field_pms_property__aeat_simplified_invoice
 msgid "Simplified invoices in AEAT?"
 msgstr ""
+
+#. module: pms
+#: model:ir.model.fields,field_description:pms.field_pms_room__size_m2
+msgid "Size (m²)"
+msgstr "Superficie (m²)"
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__sales_count
@@ -11876,6 +11922,12 @@ msgstr "La habitación no está disponible"
 #: model:ir.model.fields,help:pms.field_pms_reservation_line__room_id
 msgid "The room of a reservation. "
 msgstr "Habitación de una reserva"
+
+#. module: pms
+#: code:addons/pms/models/pms_room_type_image.py:0
+#, python-format
+msgid "The room type %(room_type)s is not available in %(property)s."
+msgstr "El tipo de habitación %(room_type)s no está disponible en %(property)s."
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_property__sale_channel_id
