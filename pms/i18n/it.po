@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-08 10:46+0000\n"
+"PO-Revision-Date: 2026-12-26 16:21+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -2440,6 +2440,8 @@ msgstr "Esiste già una proprietà con questo riferimento: %(name)s (%(ref)s)"
 msgid ""
 "Alternative text of the image, read by screen readers and search engines"
 msgstr ""
+"Testo alternativo dell'immagine, letto dagli screen reader e dai motori di "
+"ricerca"
 
 #. module: pms
 #: model:ir.model.fields.selection,name:pms.selection__res_partner__invoice_to_agency__always
@@ -5480,6 +5482,9 @@ msgid ""
 "Fiscal position set on the customer, if any. Automatic fiscal positions are "
 "not applied: the stay is taxed where the property is."
 msgstr ""
+"Posizione fiscale impostata sul cliente, se presente. Le posizioni fiscali "
+"automatiche non vengono applicate: il soggiorno è tassato dove si trova la "
+"proprietà."
 
 #. module: pms
 #: model:ir.model.fields.selection,name:pms.selection__pms_pricelist_occupancy__decrease_mode__amount
@@ -5496,7 +5501,7 @@ msgstr "Valore campo decimale"
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room__size_m2
 msgid "Floor area of the room in square meters"
-msgstr ""
+msgstr "Superficie della camera in metri quadrati"
 
 #. module: pms
 #: model:ir.actions.act_window,name:pms.open_pms_folio1_form_tree_all
@@ -6396,12 +6401,12 @@ msgstr "Immagine del servizio"
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__room_type_image_ids
 #: model_terms:ir.ui.view,arch_db:pms.pms_room_type_view_form
 msgid "Images"
-msgstr ""
+msgstr "Immagini"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type__room_type_image_ids
 msgid "Images of the room type, common or of a property"
-msgstr ""
+msgstr "Immagini del tipo camera, comuni o di una proprietà"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type__standard_price
@@ -8744,7 +8749,7 @@ msgstr "Data ordine della prenotazione"
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type_image__sequence
 msgid "Order of the image; the first one is the cover of the room type"
-msgstr ""
+msgstr "Ordine dell'immagine; la prima è la copertina del tipo camera"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room__assignment_sequence
@@ -9992,6 +9997,8 @@ msgid ""
 "Property whose room the image shows; if not set, it is shown in every "
 "property of the room type"
 msgstr ""
+"Proprietà di cui l'immagine mostra la camera; se non impostata, viene "
+"mostrata in ogni proprietà del tipo camera"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_reservation_line__pms_property_id
@@ -10716,7 +10723,7 @@ msgstr "Classe tipo camera"
 #. module: pms
 #: model:ir.model,name:pms.model_pms_room_type_image
 msgid "Room Type Image"
-msgstr ""
+msgstr "Immagine tipo camera"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_folio_availability_wizard__room_type_id
@@ -10843,7 +10850,7 @@ msgstr "Riga tipo camera nel Booking Engine"
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_room_type_image__room_type_id
 msgid "Room type shown in the image"
-msgstr ""
+msgstr "Tipo camera mostrato nell'immagine"
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_pricelist_occupancy__room_type_id
@@ -11734,7 +11741,7 @@ msgstr "Fatture semplificate in AEAT?"
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_room__size_m2
 msgid "Size (m²)"
-msgstr ""
+msgstr "Dimensione (m²)"
 
 #. module: pms
 #: model:ir.model.fields,field_description:pms.field_pms_room_type__sales_count
@@ -12827,7 +12834,7 @@ msgstr "La camera di una prenotazione. "
 #: code:addons/pms/models/pms_room_type_image.py:0
 #, python-format
 msgid "The room type %(room_type)s is not available in %(property)s."
-msgstr ""
+msgstr "Il tipo camera %(room_type)s non è disponibile in %(property)s."
 
 #. module: pms
 #: model:ir.model.fields,help:pms.field_pms_property__sale_channel_id
