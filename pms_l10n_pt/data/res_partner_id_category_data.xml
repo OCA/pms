@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record
+        id="pms_partner_identification.document_type_national_id"
+        model="res.partner.id_category"
+    >
+        <field name="siba_document_type">B</field>
+    </record>
+    <record
+        id="pms_partner_identification.document_type_passport"
+        model="res.partner.id_category"
+    >
+        <field name="siba_document_type">P</field>
+    </record>
+    <record
+        id="pms_partner_identification.document_type_other"
+        model="res.partner.id_category"
+    >
+        <field name="siba_document_type">O</field>
+    </record>
+
+    <record id="document_type_pt_citizen_card" model="res.partner.id_category">
+        <field name="name">Citizen card</field>
+        <field name="code">CC</field>
+        <field name="priority">5</field>
+        <field name="country_ids" eval="[(6, 0, [ref('base.pt')])]" />
+        <field name="siba_document_type">B</field>
+        <field name="validation_code">
+failed = not id_number._pt_citizen_card_is_valid()
+        </field>
+    </record>
+    <record id="document_type_identity_card" model="res.partner.id_category">
+        <field name="name">Identity card</field>
+        <field name="code">I</field>
+        <field name="priority">15</field>
+        <field name="siba_document_type">B</field>
+    </record>
+    <record id="document_type_pt_residence_permit" model="res.partner.id_category">
+        <field name="name">Residence permit</field>
+        <field name="code">R</field>
+        <field name="priority">30</field>
+        <field name="country_ids" eval="[(6, 0, [ref('base.pt')])]" />
+        <field name="siba_document_type">O</field>
+    </record>
+</odoo>

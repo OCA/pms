@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_partner_id_category_form_l10n_pt" model="ir.ui.view">
+        <field name="name">res.partner.id_category.form.l10n_pt</field>
+        <field name="model">res.partner.id_category</field>
+        <field
+            name="inherit_id"
+            ref="partner_identification.view_partner_id_category_form"
+        />
+        <field name="arch" type="xml">
+            <field name="code" position="after">
+                <field name="siba_document_type" />
+            </field>
+        </field>
+    </record>
+    <record id="view_partner_id_category_tree_l10n_pt" model="ir.ui.view">
+        <field name="name">res.partner.id_category.tree.l10n_pt</field>
+        <field name="model">res.partner.id_category</field>
+        <field
+            name="inherit_id"
+            ref="partner_identification.view_partner_id_category_tree"
+        />
+        <field name="arch" type="xml">
+            <field name="code" position="after">
+                <field name="siba_document_type" optional="show" />
+            </field>
+        </field>
+    </record>
+</odoo>
